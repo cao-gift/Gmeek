@@ -768,18 +768,25 @@ class GMEEK():
             match=re.search(r"\s"+re.escape(name)+r"\s*=\s*([\"'])(.*?)\1", tag, flags=re.IGNORECASE|re.DOTALL)
             return html.unescape(match.group(2)) if match else ""
 
-        image_urls={}
-        for match in image_tags:
-            tag=match.group(0)
-            if re.search(r"\swidth\s*=", tag, flags=re.IGNORECASE) and re.search(r"\sheight\s*=", tag, flags=re.IGNORECASE):
-                continue
+        def collect_urls(tag):
             urls=[]
             for name in ("data-canonical-src", "src"):
                 url=get_attr(tag, name)
                 if url and url not in urls:
                     urls.append(url)
+            return tuple(urls)
+
+        def is_http_url(url):
+            return bool(url and re.match(r"^https?://", url, flags=re.IGNORECASE))
+
+        image_urls={}
+        for match in image_tags:
+            tag=match.group(0)
+            if re.search(r"\swidth\s*=", tag, flags=re.IGNORECASE) and re.search(r"\sheight\s*=", tag, flags=re.IGNORECASE):
+                continue
+            urls=collect_urls(tag)
             if urls:
-                image_urls[tuple(urls)]=None
+                image_urls[urls]=None
 
         if image_urls:
             with ThreadPoolExecutor(max_workers=min(8, len(image_urls))) as executor:
@@ -791,17 +798,20 @@ class GMEEK():
             canonicalMatch=re.search(r'\sdata-canonical-src\s*=\s*(["\'])(.*?)\1', anchorHtml, flags=re.IGNORECASE|re.DOTALL)
             if not canonicalMatch:
                 return anchorHtml
-            canonical=canonicalMatch.group(2)
+            canonical=html.unescape(canonicalMatch.group(2)).strip()
+            if not is_http_url(canonical):
+                return anchorHtml
+            escapedCanonical=html.escape(canonical, quote=True)
             return re.sub(
-                r'(<a\b[^>]*\shref\s*=\s*)(["\'])https://camo\.githubusercontent\.com/[^"\']+\2',
-                lambda m: m.group(1)+m.group(2)+canonical+m.group(2),
+                r'(<a\b[^>]*\shref\s*=\s*)(["\'])https?://camo\.githubusercontent\.com/[^"\']+\2',
+                lambda m: m.group(1)+'"'+escapedCanonical+'"',
                 anchorHtml,
                 count=1,
                 flags=re.IGNORECASE
             )
 
         post_body=re.sub(
-            r'<a\b[^>]*href\s*=\s*["\']https://camo\.githubusercontent\.com/[^>]*>\s*<img\b[^>]*>\s*</a>',
+            r'<a\b[^>]*\shref\s*=\s*["\']https?://camo\.githubusercontent\.com/[^>]*>\s*<img\b[^>]*>\s*</a>',
             rewriteCamoAnchor,
             post_body,
             flags=re.IGNORECASE|re.DOTALL
@@ -813,8 +823,9 @@ class GMEEK():
             tag=match.group(0)
             is_priority=image_index==0
             image_index+=1
-            canonical=get_attr(tag, "data-canonical-src")
-            if canonical and re.search(r'\ssrc\s*=\s*["\']https://camo\.githubusercontent\.com/', tag, flags=re.IGNORECASE):
+            original_urls=collect_urls(tag)
+            canonical=get_attr(tag, "data-canonical-src").strip()
+            if is_http_url(canonical) and re.search(r'\ssrc\s*=\s*["\']https?://camo\.githubusercontent\.com/', tag, flags=re.IGNORECASE):
                 escapedCanonical=html.escape(canonical, quote=True)
                 tag=re.sub(
                     r'(\ssrc\s*=\s*)(["\']).*?\2',
@@ -831,12 +842,7 @@ class GMEEK():
             if not re.search(r"\sfetchpriority\s*=", tag, flags=re.IGNORECASE):
                 attributes.append('fetchpriority="{}"'.format("high" if is_priority else "low"))
             if not (re.search(r"\swidth\s*=", tag, flags=re.IGNORECASE) and re.search(r"\sheight\s*=", tag, flags=re.IGNORECASE)):
-                urls=[]
-                for name in ("data-canonical-src", "src"):
-                    url=get_attr(tag, name)
-                    if url and url not in urls:
-                        urls.append(url)
-                dimensions=image_urls.get(tuple(urls))
+                dimensions=image_urls.get(original_urls)
                 if dimensions:
                     if not re.search(r"\swidth\s*=", tag, flags=re.IGNORECASE):
                         attributes.append('width="{}"'.format(dimensions[0]))
