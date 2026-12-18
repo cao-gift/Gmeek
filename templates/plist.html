@@ -16,8 +16,8 @@
 
 {% block style %}
 <style>
-.avatar {transition: 0.8s;width:64px;height:64px;object-fit: cover;}
-.avatar:hover{transform: scale(1.15) rotate(360deg);}
+.avatar {transition: 0.28s ease;width:64px;height:64px;object-fit: cover;}
+.avatar:hover{transform: translateY(-2px) scale(1.04);}
 .title-left a{color:inherit;text-decoration:none;vertical-align: bottom;font-size:40px;font-weight: bold;font-family:Monaco;margin-left:8px;}
 .siteTitle{margin:0;line-height:1;}
 .title-right{display:flex;margin:auto 0 0 auto;}
@@ -53,6 +53,7 @@
     <a class="blogTitle" href="{{ blogBase['homeUrl'] }}">{{ blogBase['displayTitle'] }}</a>
     {%- endif -%}
     </h1>
+    <div class="homeSubtitle">{{ blogBase['subTitle'] }}</div>
 </div>
 <div class="title-right">
     {{ site_navigation('home', showExtras=true) }}
@@ -60,22 +61,21 @@
 {% endblock %}
 
 {% block content %}
-<div class="homeSubtitle" style="margin-bottom: 16px;">{{ blogBase['subTitle'] }}</div>
 <nav class="SideNav border" aria-label="文章列表">
 {% for num in postListJson -%}
-<a class="SideNav-item d-flex flex-items-center flex-justify-between" href="{{ postListJson[num]['postUrl']|e }}">
+<a class="SideNav-item d-flex flex-items-center flex-justify-between{% if postListJson[num]['top']==1 %} is-pinned{% endif %}" href="{{ postListJson[num]['postUrl']|e }}">
     <div class="d-flex flex-items-center listLead">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px"><path class="svgTop{{ postListJson[num]['top'] }}" d=""></path>
+        <svg class="SideNav-icon octicon" style="width:16px;height:16px" viewBox="0 0 16 16"><path class="svgTop{{ postListJson[num]['top'] }}" d=""></path>
         </svg>
         <span class="listMain">
-            <span class="listTitle">{{ postListJson[num]['postTitle']|e }}</span>
+            <span class="listTitleRow"><span class="listTitle">{{ postListJson[num]['postTitle']|e }}</span>{% if postListJson[num]['top']==1 %}<span class="postPinBadge">{% if blogBase['i18n']=='CN' %}置顶{% else %}Pin{% endif %}</span>{% endif %}</span>
             {% if postListJson[num]['description'] %}<span class="listExcerpt">{{ postListJson[num]['description']|e }}</span>{% endif %}
         </span>
     </div>
     <div class="listLabels">
         {% if postListJson[num]['commentNum']>0 %}<span class="Label" style="background-color:{{ blogBase['commentLabelColor'] }}">{{ postListJson[num]['commentNum'] }}</span>{% endif %}
         {% for label in postListJson[num]['labels'] -%}
-        <span class="Label LabelName" style="background-color:{{ blogBase['labelColorDict'][label] }}">{{ label }}</span>
+        <span class="Label LabelName" style="--tag-color:{{ blogBase['labelColorDict'][label] }};background-color:{{ blogBase['labelColorDict'][label] }}">{{ label }}</span>
         {%- endfor %}
         <span class="Label LabelTime" data-short-date="{{ postListJson[num]['createdDate'][5:]|e }}" style="background-color:{{ postListJson[num]['dateLabelColor'] }}">{{ postListJson[num]['createdDate'] }}</span>
     </div>
@@ -107,8 +107,7 @@
 iconTOP=document.getElementsByClassName("svgTop1");
 iconPost=document.getElementsByClassName("svgTop0");
 for(var i=0;i<iconTOP.length;i++){
-    iconTOP[i].setAttribute("d",IconList["upload"]);
-    iconTOP[i].parentNode.style.color="red";
+    iconTOP[i].setAttribute("d",IconList["pin"] || IconList["upload"]);
 }
 for(var i=0;i<iconPost.length;i++){
     iconPost[i].setAttribute("d",IconList["post"]);

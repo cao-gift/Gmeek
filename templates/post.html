@@ -21,7 +21,7 @@
 <script type="application/ld+json">{{ blogBase['articleJsonLd']|tojson }}</script>
 {% endif %}
 <title>{{ blogBase['postTitle']|e }}</title>
-{% if blogBase['highlight']==1 %}<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />{% endif %}
+{% if blogBase['highlight']==1 and blogBase['highlightCSS'] %}{{ blogBase['highlightCSS'] }}{% endif %}
 {{ blogBase['head'] }}
 {% endblock %}
 
@@ -85,7 +85,18 @@
 </div>
 {% endif %}
 <article class="markdown-body" id="postBody">{{ blogBase['postBody'] }}</article>
-<div style="font-size:small;margin-top:8px;float:right;">{{ blogBase['bottomText'] }}</div>
+{% if blogBase['isArticle'] and blogBase['bottomText'] %}
+<aside class="postCopyright" aria-label="版权声明">
+    <div class="postCopyrightHeader">
+        <span class="postCopyrightTitle">{{ blogBase['bottomText'] }}</span>
+        <button type="button" class="postCopyrightCopy">复制本文链接</button>
+    </div>
+    <div class="postCopyrightMeta">
+        <span>{{ i18n['author'] }}：{{ blogBase['author']|e }}</span>
+        <span>链接：<a class="postCopyrightLink" href="{{ blogBase['postUrl']|e }}">{{ blogBase['postUrl']|e }}</a></span>
+    </div>
+</aside>
+{% endif %}
 {% if blogBase['isArticle'] %}
 <nav class="postNavigation" aria-label="文章导航">
     <div>{% if blogBase['previousPost'] %}<a class="previousPost" rel="prev" href="{{ blogBase['homeUrl'] }}/{{ blogBase['previousPost']['postUrl']|e }}"><span class="postNavigationLabel">{{ i18n['previousPost'] }}</span><span class="postNavigationTitle">{{ blogBase['previousPost']['postTitle']|e }}</span></a>{% endif %}</div>
