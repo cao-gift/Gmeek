@@ -4,27 +4,28 @@
 
 Gmeek 是围绕 GitHub Issues、GitHub Pages 和 GitHub Actions 的 Python 静态博客生成器。它从指定仓库读取 Issues，经 GitHub Markdown API 将 Markdown 转为 HTML，再用 Jinja2 渲染，输出到 `docs/`。
 
-本仓库是 `cao-gift/Gmeek`（fork 自 `Meekdai/Gmeek`）。生产博客仓库通过 `config.json` 的 `GMEEK_VERSION` 克隆本仓库并检出对应的 **40 位提交 SHA**（当前 `f1bf56a6eaf1369160065d832ccf3995f56b25e6`）；生产侧 `verify-site.mjs --write` 会拒绝 `last` 或标签名。这里不是 Web 服务；核心逻辑集中在 `Gmeek.py`（约 1260 行）。
+本仓库是 `cao-gift/Gmeek`（fork 自 `Meekdai/Gmeek`）。生产博客仓库通过 `config.json` 的 `GMEEK_VERSION` 克隆本仓库并检出对应的 **40 位提交 SHA**；生产侧 `verify-site.mjs --write` 会拒绝 `last` 或标签名。这里不是 Web 服务；核心逻辑集中在 `Gmeek.py`。
 
 跨仓库总览见工作区 `F:\blog\AGENTS.md`；生产站点配置与插件见 `F:\blog\cao-gift.github.io/AGENTS.md`。
 
-> 最近一次按实际文件核对：2026-12-17。本机仓库所有者与当前用户不同，`git` 会报 `dubious ownership`；只读检查用 `git -c safe.directory=* status`，未经同意不改全局配置。
+> 最近一次按实际文件核对：2026-12-18。本机仓库所有者与当前用户不同，`git` 会报 `dubious ownership`；只读检查用 `git -c safe.directory=* status`，未经同意不改全局配置。
 
 ## 仓库结构
 
 - `Gmeek.py`：CLI 与全部核心生成逻辑
 - `templates/`
-  - `base.html`：公共骨架（`#bgOverlay`/`#glassShell` 外壳、跳转正文链接）、主题、robots、PWA 注册与更新提示
-  - `navigation.html`：公共站点导航宏 `site_navigation`（主题切换按钮已移除，`base.html` 仍保留 manual 主题逻辑）
-  - `plist.html`：首页与分页列表（含摘要）
-  - `post.html`：文章页、评论、代码复制
-  - `tag.html`：标签筛选与搜索（消费 `postList.json`）
-  - `archive.html`：按年归档
-  - `footer.html`：公共页脚
+  - `base.html`：公共骨架（`pageClass`、`#bgOverlay`/`#glassShell` 外壳、SVG/Apple 图标、跳转正文链接、PWA 注册与更新提示；已清理 `X-UA-Compatible` 与手动主题切换遗留代码）
+  - `navigation.html`：公共站点导航宏 `site_navigation`（支持 `navLabelMap`、搜索 `/` 快捷键提示与按 `singlePageLabel` 匹配的单页链接）
+  - `plist.html`：首页与分页列表（含 `WebSite` JSON-LD、静态预渲染 `.homeFilterBar` 与摘要）
+  - `post.html`：独立文章页头（可选封面图、标签、标题、元数据）、正文、版权卡片、前后篇、相关文章、Twikoo 按需加载与统一代码块复制/折叠事件委托
+  - `tag.html`：交互式标签筛选与搜索（消费 `postList.json`）
+  - `tag_detail.html`：静态可收录标签归档页（`docs/tag/<名称>.html`）
+  - `archive.html`：按年归档（含 `BreadcrumbList` JSON-LD）
+  - `footer.html`：公共页脚（含可配置 `.footer-service-row` 赞助商行与 `.footer-meta-row` 元数据行）
 - `plugins/`：可选浏览器端增强（目录、统计、灯箱等）；具体博客可改用站点仓库 `static/plugins`
 - `.github/workflows/static.yml`：仅部署本仓库到 GitHub Pages，不执行博客构建
 - `img/`：文档图片
-- `requirements.txt`：运行时依赖（已锁定版本）：`PyGithub==2.9.1`、`requests==2.34.2`、`xpinyin==0.7.7`、`feedgen==1.0.0`、`Jinja2==3.1.6`、`transliterate==1.10.2`；生产工作流使用 Python 3.12
+- `requirements.txt`：运行时依赖（已锁定版本）：`PyGithub==2.9.1`、`requests==2.34.2`、`xpinyin==0.7.7`、`feedgen==1.0.0`、`Jinja2==3.1.6`、`transliterate==1.10.2`、`fonttools==4.69.1`、`brotli==1.2.1`；生产工作流使用 Python 3.12
 
 ## 入口与参数
 
@@ -40,7 +41,7 @@ python Gmeek.py <github_token> <owner/repository> [--issue_number <number>] [--p
 
 ## 配置与 schema
 
-`config.json` 与内置默认配置合并。默认中含 `schemaVersion`（当前生成器为 **2**）。若磁盘上 `blogBase.json` 的 `schemaVersion` 不一致，强制 `runAll()`。
+`config.json` 与内置默认配置合并。默认中含 `schemaVersion`（当前生成器为 **3**）。若磁盘上 `blogBase.json` 的 `schemaVersion` 不一致，强制 `runAll()`。
 
 重要默认/常用字段：
 
@@ -100,7 +101,7 @@ python Gmeek.py <github_token> <owner/repository> [--issue_number <number>] [--p
 - 不要提交密钥、真实 Token、个人生产配置或生成后的博客内容到本仓库
 - 改模板时兼顾桌面/移动与主题模式，并考虑生产站自定义插件的注入方式
 - 改 `postList.json` 字段时同步生产逻辑与所有消费方（尤其 `templates/tag.html`），并评估 `schemaVersion`
-- 生产仓库 `.github/verify-site.mjs` 会断言模板特征：首页含 `class="homeSubtitle"`，标签页含 `addEventListener('hashchange',applyLocationState)`，文章页含 `postNavigationLabel` 与 `postNavigationTitle`；`</head>` 后不得有 `<style>`、`</body>` 后不得有 `<script>`、不得有内联 `onsubmit`。改动这些结构时同步修改该脚本
+- 生产仓库 `.github/verify-site.mjs` 会断言模板特征：首页含 `class="homeSubtitle"`，标签页含 `addEventListener('hashchange',applyLocationState)`，文章页含 `class="postHeader`、`postNavigationLabel` 与 `postNavigationTitle`；`</head>` 后不得有 `<style>`、`</body>` 后不得有 `<script>`、不得有内联 `onsubmit`。改动这些结构时同步修改该脚本
 - `createPwaFiles` 生成 `sw.js` 时按 `docs/` 内容哈希计算缓存名，并跳过 `sw.js` 与 `build.json`（后者由生产仓库 `verify-site.mjs --write` 生成）
 - 已知细节注意：`templates/navigation.html` 拼接单页链接取 `labels[0]`，而 `Gmeek.py` 按 `singlePage` 匹配决定文件名（单页 Issue 若带多标签，需保证单页标签在首位）；`createFeedXml()` 回写未变更的 `rss.xml` 时未显式传 `encoding='utf-8'`
 

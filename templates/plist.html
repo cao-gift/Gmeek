@@ -7,35 +7,37 @@
 <meta property="og:type" content="blog">
 <meta property="og:url" content="{{ blogBase['canonicalUrl']|e }}">
 <meta property="og:image" content="{{ blogBase['ogImage']|e }}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ blogBase['title']|e }}">
 <meta name="twitter:description" content="{{ blogBase['subTitle']|e }}">
 <meta name="twitter:image" content="{{ blogBase['ogImage']|e }}">
+{% if blogBase.get('websiteJsonLd') -%}
+<script type="application/ld+json">{{ blogBase['websiteJsonLd']|tojson }}</script>
+{%- endif %}
 <title>{{ blogBase['title']|e }}</title>
 {% endblock %}
 
 {% block style %}
 <style>
-.avatar {transition: 0.28s ease;width:64px;height:64px;object-fit: cover;}
-.avatar:hover{transform: translateY(-2px) scale(1.04);}
-.title-left a{color:inherit;text-decoration:none;vertical-align: bottom;font-size:40px;font-weight: bold;font-family:Monaco;margin-left:8px;}
+.avatar{transition:0.28s ease;width:64px;height:64px;object-fit:cover;}
+.avatar:hover{transform:translateY(-2px) scale(1.04);}
+.title-left a{color:inherit;text-decoration:none;vertical-align:bottom;font-size:40px;font-weight:bold;font-family:Monaco;margin-left:8px;}
 .siteTitle{margin:0;line-height:1;}
 .title-right{display:flex;margin:auto 0 0 auto;}
-.title-right .circle{padding: 14px 16px;}
+.title-right .circle{padding:14px 16px;}
 
-.SideNav{min-width: 360px;}
-.SideNav-icon{margin-right: 16px}
-.SideNav-item .Label{color: #fff;margin-left:4px;}
+.SideNav{min-width:360px;}
+.SideNav-icon{margin-right:16px;}
+.SideNav-item .Label{color:#fff;margin-left:4px;}
 .d-flex{min-width:0;}
-.listTitle{overflow:hidden;white-space:nowrap;text-overflow: ellipsis;max-width: 100%;}
+.listTitle{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%;}
 .listMain{min-width:0;display:grid;gap:4px;}
 .listExcerpt{overflow:hidden;color:var(--fgColor-muted,var(--color-fg-muted));font-size:13px;line-height:1.45;text-overflow:ellipsis;white-space:nowrap;}
 .listLabels{white-space:nowrap;display:flex;}
 .listLabels object{max-height:16px;max-width:24px;}
 
 @media (max-width: 600px) {
-    body {padding: 8px;}
-    .avatar {width:40px;height:40px;}
+    .avatar{width:40px;height:40px;}
     .blogTitle{display:none;}
     .LabelTime{display:none;}
 }
@@ -45,7 +47,7 @@
 
 {% block header %}
 <div class="title-left">
-    <img src="{{ blogBase['avatarUrl']|e }}" class="avatar circle" id="avatarImg" alt="{{ blogBase['title']|e }}" width="150" height="150" loading="eager" decoding="async" fetchpriority="high">
+    <img src="{{ blogBase['avatarUrl']|e }}" class="avatar circle" id="avatarImg" alt="{{ blogBase['title']|e }}" width="96" height="96" loading="eager" decoding="async" fetchpriority="high">
     <h1 class="siteTitle">
     {%- if blogBase['displayTitle']=='Meekdai' -%}
     <a class="blogTitle" href="https://meekdai.com"><span style="font-size:0;">M</span>eekdai</a>
@@ -61,12 +63,30 @@
 {% endblock %}
 
 {% block content %}
+{%- set pageTags = blogBase.get('pageTagStats', []) -%}
+{%- if pageTags %}
+<div class="homeFilterBar" aria-label="按标签筛选文章">
+    <div class="homeFilterChips">
+        <button type="button" class="homeFilterChip" data-tag="全部" aria-pressed="true">
+            <span>{{ i18n['allPosts'] }}</span>
+            <span class="chipCount">{{ postListJson|length }}</span>
+        </button>
+        {% for tag in pageTags -%}
+        <button type="button" class="homeFilterChip" data-tag="{{ tag['name']|e }}" aria-pressed="false">
+            <span class="chipDot" style="--tag-color:{{ tag['color']|e }}"></span>
+            <span>{{ tag['name']|e }}</span>
+            <span class="chipCount">{{ tag['count'] }}</span>
+        </button>
+        {% endfor %}
+    </div>
+    <span class="homeStats">共 {{ postListJson|length }} 篇文章</span>
+</div>
+{%- endif %}
 <nav class="SideNav border" aria-label="文章列表">
 {% for num in postListJson -%}
-<a class="SideNav-item d-flex flex-items-center flex-justify-between{% if postListJson[num]['top']==1 %} is-pinned{% endif %}" href="{{ postListJson[num]['postUrl']|e }}">
+<a class="SideNav-item d-flex flex-items-center flex-justify-between{% if postListJson[num]['top']==1 %} is-pinned{% endif %}" href="{{ postListJson[num]['postUrl']|e }}" data-item-labels="{{ postListJson[num]['labels']|tojson|e }}">
     <div class="d-flex flex-items-center listLead">
-        <svg class="SideNav-icon octicon" style="width:16px;height:16px" viewBox="0 0 16 16"><path class="svgTop{{ postListJson[num]['top'] }}" d=""></path>
-        </svg>
+        <svg class="SideNav-icon octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path class="svgTop{{ postListJson[num]['top'] }}" d="{{ IconList.get('pin', IconList.get('upload', '')) if postListJson[num]['top']==1 else IconList.get('post', '') }}"></path></svg>
         <span class="listMain">
             <span class="listTitleRow"><span class="listTitle">{{ postListJson[num]['postTitle']|e }}</span>{% if postListJson[num]['top']==1 %}<span class="postPinBadge">{% if blogBase['i18n']=='CN' %}置顶{% else %}Pin{% endif %}</span>{% endif %}</span>
             {% if postListJson[num]['description'] %}<span class="listExcerpt">{{ postListJson[num]['description']|e }}</span>{% endif %}
@@ -103,15 +123,5 @@
 {% endblock %}
 
 {% block script %}
-<script>
-iconTOP=document.getElementsByClassName("svgTop1");
-iconPost=document.getElementsByClassName("svgTop0");
-for(var i=0;i<iconTOP.length;i++){
-    iconTOP[i].setAttribute("d",IconList["pin"] || IconList["upload"]);
-}
-for(var i=0;i<iconPost.length;i++){
-    iconPost[i].setAttribute("d",IconList["post"]);
-}
-</script>
 {{ blogBase['indexScript'] }}
 {% endblock %}

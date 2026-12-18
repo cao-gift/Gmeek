@@ -1,12 +1,17 @@
 <!DOCTYPE html>
-<html data-color-mode="light" data-dark-theme="{{ blogBase['nightTheme'] }}" data-light-theme="{{ blogBase['dayTheme'] }}" lang={% if blogBase['i18n']=='CN' %}"zh-CN"{% elif blogBase['i18n']=='RU' %}"ru"{% else -%}"en"{%- endif -%}>
+<html class="{{ blogBase['pageClass']|default('')|e }}" data-color-mode="light" data-dark-theme="{{ blogBase['nightTheme'] }}" data-light-theme="{{ blogBase['dayTheme'] }}" lang={% if blogBase['i18n']=='CN' %}"zh-CN"{% elif blogBase['i18n']=='RU' %}"ru"{% else -%}"en"{%- endif -%}>
 <head>
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     {{ blogBase['primerCSS'] }}
     {{ blogBase['allHead'] }}
+    {%- if blogBase['faviconSvg'] %}
+    <link rel="icon" type="image/svg+xml" href="{{ blogBase['faviconSvg']|e }}">
+    {%- endif %}
     <link rel="icon" href="{{ blogBase['faviconUrl']|e }}">
+    {%- if blogBase['appleTouchIcon'] %}
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ blogBase['appleTouchIcon']|e }}">
+    {%- endif %}
     <link rel="canonical" href="{{ blogBase['canonicalUrl']|e }}">
     <link rel="alternate" type="application/rss+xml" title="{{ blogBase['title']|e }} RSS" href="{{ blogBase['homeUrl']|e }}/rss.xml">
     <meta name="robots" content="{{ blogBase['robots']|default('index,follow')|e }}">
@@ -14,17 +19,11 @@
     <link rel="manifest" href="{{ blogBase['homeUrl']|e }}/manifest.webmanifest">
     <meta name="theme-color" content="{{ blogBase['themeColor']|e }}">
     {%- endif %}
-    {%- if blogBase['themeMode']=='manual' -%}
-    <script>
-        let theme = localStorage.getItem("meek_theme") || "auto";
-        document.documentElement.setAttribute("data-color-mode", theme);
-    </script>
-    {%- endif -%}
     {% block head %}{% endblock %}
     <style>
-    body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
-    #header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
-    #footer {margin-top:64px; text-align: center;font-size: small;}
+    body{box-sizing:border-box;min-width:200px;margin:0;font-size:16px;font-family:sans-serif;line-height:1.5;}
+    #header{display:flex;padding-bottom:8px;border-bottom:1px solid var(--borderColor-muted,var(--color-border-muted));margin-bottom:16px;}
+    #footer{margin-top:64px;text-align:center;font-size:small;}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
     .site-navigation{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;}
     .site-navigation>.circle{margin:0;}
@@ -42,54 +41,7 @@
         <footer id="footer">{% include 'footer.html' %}</footer>
     </div>
 <script>
-var IconList={{ IconList }};
-document.querySelectorAll('[data-nav-icon]').forEach(function(path){
-    const name=path.getAttribute('data-nav-icon');
-    path.setAttribute('d',IconList[name] || IconList.link || '');
-});
-{% if blogBase['themeMode']=='manual' %}
-let themeSettings={
-    "dark": ["dark","moon","#00f0ff","dark-blue"],
-    "light": ["light","sun","#ff5000","github-light"],
-    "auto": ["auto","sync","","preferred-color-scheme"]
-};
-function changeTheme(mode, icon, color, utheme){
-    document.documentElement.setAttribute("data-color-mode",mode);
-    const themeSwitch=document.getElementById("themeSwitch");
-    if(themeSwitch){
-        themeSwitch.setAttribute("d",IconList[icon]);
-        if(themeSwitch.parentNode)themeSwitch.parentNode.style.color=color;
-        const themeControl=themeSwitch.closest("button, a");
-        const modeNames={dark:"深色",light:"浅色",auto:"跟随系统"};
-        if(themeControl){
-            themeControl.setAttribute("aria-label","切换主题，当前："+modeNames[mode]);
-            themeControl.setAttribute("title","切换主题，当前："+modeNames[mode]);
-        }
-    }
-    const themeColor=document.querySelector('meta[name="theme-color"]');
-    if(themeColor){
-        const systemDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
-        themeColor.content=(mode==='dark'||(mode==='auto'&&systemDark)) ? '#0f172a' : {{ blogBase['themeColor']|tojson }};
-    }
-}
-function modeSwitch(){
-    let currentMode=document.documentElement.getAttribute('data-color-mode');
-    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
-    localStorage.setItem("meek_theme", newMode);
-    if(themeSettings[newMode]){
-        changeTheme(...themeSettings[newMode]);
-    }
-}
-if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-if(window.matchMedia){
-    const colorSchemeQuery=window.matchMedia('(prefers-color-scheme: dark)');
-    const handleColorSchemeChange=()=>{
-        if(document.documentElement.getAttribute('data-color-mode')==='auto')changeTheme(...themeSettings.auto);
-    };
-    if(colorSchemeQuery.addEventListener)colorSchemeQuery.addEventListener('change',handleColorSchemeChange);
-    else if(colorSchemeQuery.addListener)colorSchemeQuery.addListener(handleColorSchemeChange);
-}
-{%- endif %}
+var IconList={{ IconList|tojson }};
 console.log("\n %c Gmeek {{ blogBase['GMEEK_VERSION'] }} https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
 {% if blogBase['pwa']==1 and not blogBase['previewMode'] %}
 if('serviceWorker' in navigator){
@@ -158,4 +110,3 @@ if('serviceWorker' in navigator){
 {% block script %}{% endblock %}
 </body>
 </html>
-

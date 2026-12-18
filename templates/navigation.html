@@ -1,38 +1,43 @@
 {% macro site_navigation(currentPage='', showExtras=false, showIssue=false) -%}
+{%- set navLabels = blogBase.get('navLabelMap', {}) -%}
 <nav class="site-navigation" aria-label="站点导航">
     {% if currentPage!='home' %}
-    <a href="{{ blogBase['homeUrl'] }}" id="buttonHome" class="btn btn-invisible circle has-nav-label{% if currentPage=='home' %} is-current{% endif %}" title="{{ i18n['home'] }}" aria-label="{{ i18n['home'] }}"{% if currentPage=='home' %} aria-current="page"{% endif %}>
-        <svg class="octicon" width="16" height="16" aria-hidden="true"><path data-nav-icon="home" fill-rule="evenodd"></path></svg>
-        <span class="nav-label">{{ i18n['home'] }}</span>
+    <a href="{{ blogBase['homeUrl'] }}" id="buttonHome" class="btn btn-invisible circle has-nav-label" title="{{ i18n['home'] }}" aria-label="{{ i18n['home'] }}">
+        <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ IconList.get('home', '') }}" fill-rule="evenodd"></path></svg>
+        <span class="nav-label">{{ navLabels.get(i18n['home'], i18n['home'])|e }}</span>
     </a>
     {% endif %}
     <a href="{{ blogBase['homeUrl'] }}/tag.html" id="buttonSearch" class="btn btn-invisible circle has-nav-label{% if currentPage=='search' %} is-current{% endif %}" title="{{ i18n['Search'] }}" aria-label="{{ i18n['Search'] }}"{% if currentPage=='search' %} aria-current="page"{% endif %}>
-        <svg class="octicon" width="16" height="16" aria-hidden="true"><path data-nav-icon="search" fill-rule="evenodd"></path></svg>
-        <span class="nav-label">{{ i18n['Search'] }}</span>
+        <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ IconList.get('search', '') }}" fill-rule="evenodd"></path></svg>
+        <span class="nav-label">{{ navLabels.get(i18n['Search'], i18n['Search'])|e }}</span>
+        {% if currentPage!='search' %}<kbd class="nav-kbd" aria-hidden="true">/</kbd>{% endif %}
     </a>
     {% if blogBase['archivePage']==1 %}
     <a href="{{ blogBase['homeUrl'] }}/archive.html" id="buttonArchive" class="btn btn-invisible circle has-nav-label{% if currentPage=='archive' %} is-current{% endif %}" title="{{ i18n['Archive'] }}" aria-label="{{ i18n['Archive'] }}"{% if currentPage=='archive' %} aria-current="page"{% endif %}>
-        <svg class="octicon" width="16" height="16" aria-hidden="true"><path data-nav-icon="archive" fill-rule="evenodd"></path></svg>
-        <span class="nav-label">{{ i18n['Archive'] }}</span>
+        <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ IconList.get('archive', '') }}" fill-rule="evenodd"></path></svg>
+        <span class="nav-label">{{ navLabels.get(i18n['Archive'], i18n['Archive'])|e }}</span>
     </a>
     {% endif %}
     {% if showExtras %}
     {% for key, value in blogBase['exlink'].items() %}
     <a href="{{ value|e }}" class="btn btn-invisible circle has-nav-label" title="{{ key|e }}" aria-label="{{ key|e }}" target="_blank" rel="noopener noreferrer">
-        <svg class="octicon" width="16" height="16" aria-hidden="true"><path data-nav-icon="{{ key|e }}" fill-rule="evenodd"></path></svg>
-        <span class="nav-label">{{ key|e }}</span>
+        <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ IconList.get(key, IconList.get('link', '')) }}" fill-rule="evenodd"></path></svg>
+        <span class="nav-label">{{ navLabels.get(key, key)|e }}</span>
     </a>
     {% endfor %}
     {% for num in blogBase['singeListJson'] %}
-    <a href="{{ blogBase['homeUrl'] }}/{{ blogBase['singeListJson'][num]['labels'][0]|e }}.html" class="btn btn-invisible circle has-nav-label" title="{{ blogBase['singeListJson'][num]['postTitle']|e }}" aria-label="{{ blogBase['singeListJson'][num]['postTitle']|e }}">
-        <svg class="octicon" width="16" height="16" aria-hidden="true"><path data-nav-icon="{{ blogBase['singeListJson'][num]['labels'][0]|e }}" fill-rule="evenodd"></path></svg>
-        <span class="nav-label">{{ blogBase['singeListJson'][num]['postTitle']|e }}</span>
+    {%- set singleItem = blogBase['singeListJson'][num] -%}
+    {%- set singleSlug = singleItem.get('singlePageLabel') or singleItem['labels'][0] -%}
+    {%- set singleTitle = singleItem['postTitle'] -%}
+    <a href="{{ blogBase['homeUrl'] }}/{{ singleSlug|e }}.html" class="btn btn-invisible circle has-nav-label{% if currentPage==singleSlug %} is-current{% endif %}" title="{{ singleTitle|e }}" aria-label="{{ singleTitle|e }}"{% if currentPage==singleSlug %} aria-current="page"{% endif %}>
+        <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ IconList.get(singleSlug, IconList.get('link', '')) }}" fill-rule="evenodd"></path></svg>
+        <span class="nav-label">{{ navLabels.get(singleTitle, singleTitle)|e }}</span>
     </a>
     {% endfor %}
     {% endif %}
     {% if showIssue and blogBase['showPostSource']==1 %}
     <a href="{{ blogBase['postSourceUrl']|e }}" target="_blank" rel="noopener noreferrer" class="btn btn-invisible circle has-nav-label" title="Issue" aria-label="Issue">
-        <svg class="octicon" width="16" height="16" aria-hidden="true"><path data-nav-icon="github" fill-rule="evenodd"></path></svg>
+        <svg class="octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ IconList.get('github', '') }}" fill-rule="evenodd"></path></svg>
         <span class="nav-label">Issue</span>
     </a>
     {% endif %}

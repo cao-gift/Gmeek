@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% from 'navigation.html' import site_navigation with context %}
+{% block head %}
+<meta name="description" content="{{ blogBase['title']|e }} · {{ i18n['tags']|e }}：{{ blogBase['tagName']|e }}（共 {{ blogBase['tagPosts']|length }} 篇文章）">
+<meta property="og:title" content="{{ i18n['tags']|e }}：{{ blogBase['tagName']|e }} - {{ blogBase['title']|e }}">
+<meta property="og:description" content="{{ blogBase['title']|e }} · {{ i18n['tags']|e }}：{{ blogBase['tagName']|e }}（共 {{ blogBase['tagPosts']|length }} 篇文章）">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ blogBase['canonicalUrl']|e }}">
+<meta property="og:image" content="{{ blogBase['ogImage']|e }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ i18n['tags']|e }}：{{ blogBase['tagName']|e }} - {{ blogBase['title']|e }}">
+<meta name="twitter:description" content="{{ blogBase['title']|e }} · {{ i18n['tags']|e }}：{{ blogBase['tagName']|e }}">
+<meta name="twitter:image" content="{{ blogBase['ogImage']|e }}">
+{% if blogBase.get('breadcrumbJsonLd') -%}
+<script type="application/ld+json">{{ blogBase['breadcrumbJsonLd']|tojson }}</script>
+{%- endif %}
+<title>{{ i18n['tags']|e }}：{{ blogBase['tagName']|e }} - {{ blogBase['title']|e }}</title>
+{% endblock %}
+
+{% block style %}
+<style>
+.tagTitle{margin:auto 0;font-size:36px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding:14px 16px;}
+.SideNav-icon{margin-right:16px;}
+.d-flex{min-width:0;}
+.listTitle{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%;}
+.listMain{min-width:0;display:grid;gap:4px;}
+.listExcerpt{overflow:hidden;color:var(--fgColor-muted,var(--color-fg-muted));font-size:13px;line-height:1.45;text-overflow:ellipsis;white-space:nowrap;}
+.listLabels{white-space:nowrap;display:flex;}
+</style>
+{% endblock %}
+
+{% block header %}
+<h1 class="tagTitle">{{ i18n['tags'] }}：{{ blogBase['tagName']|e }}</h1>
+<div class="title-right">
+    {{ site_navigation('tag') }}
+</div>
+{% endblock %}
+
+{% block content %}
+<nav id="taglabel" class="tagStaticPills" aria-label="全部标签">
+    <a class="Label tagStaticLink" href="{{ blogBase['homeUrl'] }}/tag.html" style="--tag-color:#24292f">{{ i18n['allPosts'] }} <span class="Counter">{{ blogBase['totalPostCount'] }}</span></a>
+    {% for tag in blogBase['allTags'] -%}
+    <a class="Label tagStaticLink" href="{{ tag['url']|e }}" style="--tag-color:{{ tag['color']|e }}"{% if tag['name']==blogBase['tagName'] %} aria-current="page"{% endif %}>{{ tag['name']|e }} <span class="Counter">{{ tag['count'] }}</span></a>
+    {% endfor %}
+</nav>
+<nav class="SideNav border" aria-label="{{ blogBase['tagName']|e }} 文章列表">
+{% for post in blogBase['tagPosts'] -%}
+<a class="SideNav-item d-flex flex-items-center flex-justify-between{% if post['top']==1 %} is-pinned{% endif %}" href="{{ blogBase['homeUrl'] }}/{{ post['postUrl']|e }}">
+    <div class="d-flex flex-items-center listLead">
+        <svg class="SideNav-icon octicon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path class="svgTop{{ post['top'] }}" d="{{ IconList.get('pin', IconList.get('upload', '')) if post['top']==1 else IconList.get('post', '') }}"></path></svg>
+        <span class="listMain">
+            <span class="listTitleRow"><span class="listTitle">{{ post['postTitle']|e }}</span>{% if post['top']==1 %}<span class="postPinBadge">{% if blogBase['i18n']=='CN' %}置顶{% else %}Pin{% endif %}</span>{% endif %}</span>
+            {% if post['description'] %}<span class="listExcerpt">{{ post['description']|e }}</span>{% endif %}
+        </span>
+    </div>
+    <div class="listLabels">
+        {% if post['commentNum']>0 %}<span class="Label" style="background-color:{{ blogBase['commentLabelColor'] }}">{{ post['commentNum'] }}</span>{% endif %}
+        {% for label in post['labels'] -%}
+        <span class="Label LabelName" style="--tag-color:{{ blogBase['labelColorDict'][label] }};background-color:{{ blogBase['labelColorDict'][label] }}">{{ label|e }}</span>
+        {%- endfor %}
+        <span class="Label LabelTime" data-short-date="{{ post['createdDate'][5:]|e }}" style="background-color:{{ post['dateLabelColor'] }}">{{ post['createdDate'] }}</span>
+    </div>
+</a>
+{%- endfor %}
+</nav>
+<p class="searchStatus">共 {{ blogBase['tagPosts']|length }} 篇文章</p>
+{% endblock %}

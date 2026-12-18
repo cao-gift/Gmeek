@@ -25,9 +25,17 @@ from jinja2 import Environment, FileSystemLoader
 from transliterate import translit
 from collections import OrderedDict
 ######################################################################################
-i18n={"Search":"Search","switchTheme":"switch theme","home":"home","comments":"comments","run":"run ","days":" day(s)","Previous":"Previous","Next":"Next","Archive":"Archive","published":"Published","updated":"Updated","author":"Author","wordCount":"Words","readingTime":"Reading time","minRead":"min read","related":"Related posts","previousPost":"Previous post","nextPost":"Next post","loading":"Loading","loadFailed":"Search data failed to load","noResults":"No matching posts","resultCount":"{count} posts","rssSubscribe":"RSS subscription","skipToContent":"Skip to content","pwaUpdateAvailable":"A new site version is ready.","pwaUpdateNow":"Update now","pwaClearCache":"Clear cache and update","pwaLater":"Later"}
-i18nCN={"Search":"搜索","switchTheme":"切换主题","home":"首页","comments":"评论","run":"网站运行 ","days":" 天","Previous":"上一页","Next":"下一页","Archive":"归档","published":"发布于","updated":"更新于","author":"作者","wordCount":"字数","readingTime":"阅读时长","minRead":"分钟","related":"相关文章","previousPost":"上一篇","nextPost":"下一篇","loading":"正在加载文章索引…","loadFailed":"文章索引加载失败，请稍后重试。","noResults":"没有找到匹配的文章","resultCount":"找到 {count} 篇文章","rssSubscribe":"RSS 订阅","skipToContent":"跳转到正文","pwaUpdateAvailable":"站点有新版本可用。","pwaUpdateNow":"立即更新","pwaClearCache":"清除缓存并更新","pwaLater":"稍后"}
-i18nRU={"Search":"Поиск","switchTheme": "Сменить тему","home":"Главная","comments":"Комментарии ","run":" работает ","days":" дней","Previous":"Предыдущая","Next":"Следующая","Archive":"Архив","published":"Опубликовано","updated":"Обновлено","author":"Автор","wordCount":"Слов","readingTime":"Время чтения","minRead":"мин","related":"Похожие записи","previousPost":"Предыдущая запись","nextPost":"Следующая запись","loading":"Загрузка…","loadFailed":"Не удалось загрузить поиск","noResults":"Ничего не найдено","resultCount":"Найдено записей: {count}","rssSubscribe":"RSS-подписка","skipToContent":"Перейти к содержимому","pwaUpdateAvailable":"Доступна новая версия сайта.","pwaUpdateNow":"Обновить","pwaClearCache":"Очистить кэш и обновить","pwaLater":"Позже"}
+i18n={"Search":"Search","switchTheme":"switch theme","home":"home","comments":"comments","run":"run ","days":" day(s)","Previous":"Previous","Next":"Next","Archive":"Archive","published":"Published","updated":"Updated","author":"Author","wordCount":"Words","readingTime":"Reading time","minRead":"min read","related":"Related posts","previousPost":"Previous post","nextPost":"Next post","loading":"Loading","loadFailed":"Search data failed to load","noResults":"No matching posts","resultCount":"{count} posts","rssSubscribe":"RSS subscription","skipToContent":"Skip to content","pwaUpdateAvailable":"A new site version is ready.","pwaUpdateNow":"Update now","pwaClearCache":"Clear cache and update","pwaLater":"Later","tags":"Tags","allPosts":"All","copyCode":"Copy code","copied":"Copied","copyFailed":"Copy failed","expandCode":"Expand ({count} lines)","collapseCode":"Collapse","headingAnchor":"Link to this section"}
+i18nCN={"Search":"搜索","switchTheme":"切换主题","home":"首页","comments":"评论","run":"网站运行 ","days":" 天","Previous":"上一页","Next":"下一页","Archive":"归档","published":"发布于","updated":"更新于","author":"作者","wordCount":"字数","readingTime":"阅读时长","minRead":"分钟","related":"相关文章","previousPost":"上一篇","nextPost":"下一篇","loading":"正在加载文章索引…","loadFailed":"文章索引加载失败，请稍后重试。","noResults":"没有找到匹配的文章","resultCount":"找到 {count} 篇文章","rssSubscribe":"RSS 订阅","skipToContent":"跳转到正文","pwaUpdateAvailable":"站点有新版本可用。","pwaUpdateNow":"立即更新","pwaClearCache":"清除缓存并更新","pwaLater":"稍后","tags":"标签","allPosts":"全部","copyCode":"复制代码","copied":"已复制","copyFailed":"复制失败","expandCode":"展开全部（共 {count} 行）","collapseCode":"收起代码","headingAnchor":"链接到此章节"}
+i18nRU={"Search":"Поиск","switchTheme": "Сменить тему","home":"Главная","comments":"Комментарии ","run":" работает ","days":" дней","Previous":"Предыдущая","Next":"Следующая","Archive":"Архив","published":"Опубликовано","updated":"Обновлено","author":"Автор","wordCount":"Слов","readingTime":"Время чтения","minRead":"мин","related":"Похожие записи","previousPost":"Предыдущая запись","nextPost":"Следующая запись","loading":"Загрузка…","loadFailed":"Не удалось загрузить поиск","noResults":"Ничего не найдено","resultCount":"Найдено записей: {count}","rssSubscribe":"RSS-подписка","skipToContent":"Перейти к содержимому","pwaUpdateAvailable":"Доступна новая версия сайта.","pwaUpdateNow":"Обновить","pwaClearCache":"Очистить кэш и обновить","pwaLater":"Позже","tags":"Теги","allPosts":"Все","copyCode":"Копировать код","copied":"Скопировано","copyFailed":"Ошибка копирования","expandCode":"Развернуть ({count} строк)","collapseCode":"Свернуть","headingAnchor":"Ссылка на раздел"}
+LANGUAGE_DISPLAY_NAMES={
+    "js":"JavaScript","javascript":"JavaScript","ts":"TypeScript","typescript":"TypeScript",
+    "py":"Python","python":"Python","md":"Markdown","markdown":"Markdown",
+    "sh":"Shell","shell":"Shell","bash":"Bash","zsh":"Zsh","ps1":"PowerShell","powershell":"PowerShell",
+    "yml":"YAML","yaml":"YAML","json":"JSON","html":"HTML","html-basic":"HTML","xml":"XML",
+    "css":"CSS","scss":"SCSS","sql":"SQL","go":"Go","rust":"Rust","java":"Java",
+    "c":"C","cpp":"C++","csharp":"C#","dockerfile":"Dockerfile","text":"Text","plaintext":"Text"
+}
 IconBase={
     "post":"M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25Zm1.75-.25a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25ZM3.5 6.25a.75.75 0 0 1 .75-.75h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1-.75-.75Zm.75 2.25h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1 0-1.5Z",
     "link":"m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z",
@@ -58,8 +66,15 @@ class GMEEK():
         self.cache_dir=os.environ.get("GMEEK_CACHE_DIR", os.path.join(os.path.expanduser("~"), ".cache", "gmeek"))
         self.markdown_cache_dir=os.path.join(self.cache_dir, "markdown-v1")
         self.image_cache_dir=os.path.join(self.cache_dir, "image-dimensions-v1")
+        self.font_cache_dir=os.path.join(self.cache_dir, "fonts-v1")
+        self.font_subset_cache_dir=os.path.join(self.cache_dir, "font-subsets-v1")
         os.makedirs(self.markdown_cache_dir, exist_ok=True)
         os.makedirs(self.image_cache_dir, exist_ok=True)
+        os.makedirs(self.font_cache_dir, exist_ok=True)
+        os.makedirs(self.font_subset_cache_dir, exist_ok=True)
+        self._renderedBodies={}
+        self._articleFontSourcePath=None
+        self._articleFontSourceTried=False
 
         user = Github(self.options.github_token)
         self.repo = self.get_repo(user, options.repo_name)
@@ -108,7 +123,7 @@ class GMEEK():
             print("static does not exist")
 
     def defaultConfig(self):
-        dconfig={"schemaVersion":2,"singlePage":[],"startSite":"","filingNum":"","onePageListNum":15,"commentLabelColor":"#006b75","yearColorList":["#bc4c00", "#0969da", "#1f883d", "#A333D0"],"i18n":"CN","themeMode":"manual","dayTheme":"light","nightTheme":"dark","urlMode":"pinyin","script":"","style":"","head":"","indexScript":"","indexStyle":"","bottomText":"","showPostSource":1,"iconList":{},"UTC":+8,"rssSplit":"sentence","exlink":{},"needComment":1,"twikooEnvId":"","twikooCDN":"https://cdn.jsdelivr.net/npm/twikoo@1.7.15/dist/twikoo.min.js","highlightCSS":"","allHead":"","author":"","draftLabel":"draft","readingWordsPerMinute":400,"relatedPostsNum":3,"archivePage":1,"pwa":0,"pwaRecentPosts":0,"pwaAssets":[],"pwaIconSizes":"any","themeColor":"#0969da","backgroundColor":"#ffffff"}
+        dconfig={"schemaVersion":3,"singlePage":[],"startSite":"","filingNum":"","onePageListNum":15,"commentLabelColor":"#006b75","yearColorList":["#bc4c00", "#0969da", "#1f883d", "#A333D0"],"i18n":"CN","themeMode":"manual","dayTheme":"light","nightTheme":"dark","urlMode":"pinyin","script":"","style":"","head":"","indexScript":"","indexStyle":"","bottomText":"","showPostSource":1,"iconList":{},"UTC":+8,"rssSplit":"sentence","rssFullContent":1,"exlink":{},"needComment":1,"twikooEnvId":"","twikooCDN":"https://cdn.jsdelivr.net/npm/twikoo@1.7.15/dist/twikoo.min.js","highlightCSS":"","allHead":"","author":"","draftLabel":"draft","readingWordsPerMinute":400,"relatedPostsNum":3,"archivePage":1,"pwa":0,"pwaRecentPosts":0,"pwaAssets":[],"pwaIcons":[],"pwaIconSizes":"any","faviconSvg":"","appleTouchIcon":"","navLabelMap":{},"footerSponsorHtml":"","articleFontSubset":0,"articleFontFamily":"LXGW WenKai Screen","articleFontSourceUrl":"https://github.com/lxgw/LxgwWenKai-Screen/releases/download/v1.520/LXGWWenKaiScreen.ttf","articleFontSourcePath":"","themeColor":"#0969da","backgroundColor":"#ffffff"}
         config=json.loads(open('config.json', 'r', encoding='utf-8').read())
         self.blogBase={**dconfig,**config}.copy()
         self.blogBase["postListJson"]=json.loads('{}')
@@ -297,25 +312,284 @@ class GMEEK():
             raise Exception("markdown2html error: {}".format(e))
 
     def normalizePostHeadingLevels(self, postBody):
-        """Keep the page title as the only h1 and prevent skipped body levels."""
+        """Keep the page title as the only h1, prevent skipped levels, and add heading anchors."""
         previousLevel=1
-        headingStack=[]
-        headingPattern=re.compile(r'<\s*(/?)\s*h([1-6])(\b[^>]*)>', re.IGNORECASE)
+        usedIds=set()
+        anchorLabel=html.escape(self.i18n.get("headingAnchor", "Link to this section"), quote=True)
+        headingPattern=re.compile(r'<\s*h([1-6])(\b[^>]*)>(.*?)</\s*h\1\s*>', re.IGNORECASE|re.DOTALL)
 
+        def slugifyHeading(innerHtml, index):
+            plain=re.sub(r'<[^>]+>', '', innerHtml)
+            plain=html.unescape(plain).strip()
+            base=re.sub(r'\s+', '-', plain)
+            base=re.sub(r'[^\w\u4e00-\u9fa5-]', '', base)
+            base=re.sub(r'^-+|-+$', '', base).lower()
+            if not base:
+                base=f"heading-{index}"
+            candidate=base
+            count=2
+            while candidate in usedIds:
+                candidate=f"{base}-{count}"
+                count+=1
+            usedIds.add(candidate)
+            return candidate
+
+        headingCount=0
         def replaceHeading(match):
-            nonlocal previousLevel
-            isClosing=match.group(1)=="/"
-            originalLevel=int(match.group(2))
-            if isClosing:
-                targetLevel=headingStack.pop() if headingStack else max(2, originalLevel)
-                return "</h{}>".format(targetLevel)
-
+            nonlocal previousLevel, headingCount
+            headingCount+=1
+            originalLevel=int(match.group(1))
+            attrs=match.group(2) or ""
+            inner=match.group(3)
             targetLevel=max(2, min(originalLevel, previousLevel+1))
             previousLevel=targetLevel
-            headingStack.append(targetLevel)
-            return "<h{}{}>".format(targetLevel, match.group(3))
+
+            idMatch=re.search(r'\sid\s*=\s*(["\'])(.*?)\1', attrs, flags=re.IGNORECASE)
+            if idMatch and idMatch.group(2) and idMatch.group(2) not in usedIds:
+                headingId=idMatch.group(2)
+                usedIds.add(headingId)
+            else:
+                headingId=slugifyHeading(inner, headingCount)
+                attrs=re.sub(r'\sid\s*=\s*(["\']).*?\1', '', attrs, flags=re.IGNORECASE)
+                attrs=f'{attrs} id="{html.escape(headingId, quote=True)}"'
+
+            if 'class="heading-anchor"' not in inner and "class='heading-anchor'" not in inner:
+                anchor=f'<a class="heading-anchor" href="#{html.escape(headingId, quote=True)}" aria-label="{anchorLabel}"></a>'
+                inner=f'{inner}{anchor}'
+            return f'<h{targetLevel}{attrs}>{inner}</h{targetLevel}>'
 
         return headingPattern.sub(replaceHeading, postBody)
+
+    def wrapImageFigures(self, post_body):
+        """Convert standalone images with meaningful alt text into <figure> + <figcaption>."""
+        genericAlts={"image","img","photo","picture","screenshot","图片","截图","插图"}
+        pattern=re.compile(
+            r'<p>\s*(?P<inner>(?:<a\b[^>]*>\s*)?<img\b[^>]*>(?:\s*</a>)?)\s*</p>',
+            flags=re.IGNORECASE|re.DOTALL
+        )
+
+        def replaceBlock(match):
+            inner=match.group("inner")
+            if inner.lower().count("<img")!=1:
+                return match.group(0)
+            altMatch=re.search(r'\salt\s*=\s*(["\'])(.*?)\1', inner, flags=re.IGNORECASE|re.DOTALL)
+            if not altMatch:
+                return match.group(0)
+            alt=html.unescape(altMatch.group(2)).strip()
+            if not alt or alt.lower() in genericAlts:
+                return match.group(0)
+            if re.search(r'\.(?:png|jpe?g|gif|webp|bmp|svg|avif)$', alt, flags=re.IGNORECASE):
+                return match.group(0)
+            return f'<figure class="post-figure">{inner}<figcaption class="post-figcaption">{html.escape(alt)}</figcaption></figure>'
+
+        return pattern.sub(replaceBlock, post_body)
+
+    def enhancePostCodeBlocks(self, post_body):
+        """Wrap code blocks with unified header, language label, line numbers, collapse toggle, and copy button."""
+        copyLabel=html.escape(self.i18n.get("copyCode", "Copy code"), quote=True)
+        copiedLabel=html.escape(self.i18n.get("copied", "Copied"))
+        expandTemplate=self.i18n.get("expandCode", "Expand ({count} lines)")
+        collapseLabel=html.escape(self.i18n.get("collapseCode", "Collapse"), quote=True)
+        copyPath=IconBase["copy"]
+        checkPath=IconBase["check"]
+        collapseThreshold=18
+
+        def buildBlock(langRaw, innerHtml, extraHighlightClass=""):
+            raw=str(langRaw or "").strip().lower()
+            langLabel=LANGUAGE_DISPLAY_NAMES.get(raw, raw.upper() if raw else "CODE")
+            trimmed=innerHtml.rstrip("\r\n")
+            lineCount=trimmed.count("\n")+1 if trimmed else 1
+            collapsible=lineCount>collapseThreshold
+            classes=["snippet-clipboard-content","position-relative","has-code-header"]
+            if lineCount>=2:
+                classes.append("has-line-numbers")
+            if collapsible:
+                classes.extend(["is-collapsible","is-collapsed"])
+
+            expandText=html.escape(expandTemplate.replace("{count}", str(lineCount)), quote=True)
+            toggleButton=""
+            collapseMask=""
+            if collapsible:
+                toggleButton=(
+                    f'<button type="button" class="code-toggle-btn" aria-expanded="false" '
+                    f'data-expand-label="{expandText}" data-collapse-label="{collapseLabel}">{expandText}</button>'
+                )
+                collapseMask=(
+                    f'<div class="code-collapse-mask">'
+                    f'<button type="button" class="code-expand-more" data-expand-label="{expandText}">{expandText}</button>'
+                    f'</div>'
+                )
+
+            lineNumbersHtml=""
+            if lineCount>=2:
+                nums="".join(f'<span>{idx}</span>' for idx in range(1, lineCount+1))
+                lineNumbersHtml=f'<span class="code-line-numbers" aria-hidden="true">{nums}</span>'
+
+            headerHtml=(
+                f'<div class="code-block-header">'
+                f'<span class="code-block-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
+                f'<span class="code-block-lang">{html.escape(langLabel)}</span>'
+                f'<div class="code-block-actions">'
+                f'{toggleButton}'
+                f'<button type="button" class="ClipboardButton btn" aria-label="{copyLabel}" title="{copyLabel}">'
+                f'<svg height="15" width="15" viewBox="0 0 16 16" class="octicon octicon-copy" aria-hidden="true"><path d="{copyPath}"></path></svg>'
+                f'<svg height="15" width="15" viewBox="0 0 16 16" class="octicon octicon-check color-fg-success d-none" aria-hidden="true"><path d="{checkPath}"></path></svg>'
+                f'</button>'
+                f'<span class="copy-feedback" role="status" aria-live="polite">{copiedLabel}</span>'
+                f'</div></div>'
+            )
+
+            wrapperClass=" ".join(classes)
+            bodyHtml=(
+                f'<div class="code-block-body">'
+                f'{lineNumbersHtml}'
+                f'<pre class="notranslate"><code class="notranslate">{innerHtml}</code></pre>'
+                f'</div>{collapseMask}'
+            )
+            innerBlock=f'<div class="{wrapperClass}" data-code-lines="{lineCount}">{headerHtml}{bodyHtml}</div>'
+            if extraHighlightClass:
+                return f'<div class="{extraHighlightClass}">{innerBlock}</div>'
+            return innerBlock
+
+        highlightPattern=re.compile(
+            r'<div\s+class="([^"]*\bhighlight\b[^"]*)"[^>]*>\s*<pre\b[^>]*>(.*?)</pre>\s*</div>',
+            flags=re.IGNORECASE|re.DOTALL
+        )
+        def replaceHighlight(match):
+            cls=match.group(1)
+            inner=match.group(2)
+            # Strip redundant outer <code> inside <pre> if present
+            codeMatch=re.match(r'^\s*<code\b[^>]*>(.*)</code>\s*$', inner, flags=re.IGNORECASE|re.DOTALL)
+            if codeMatch:
+                inner=codeMatch.group(1)
+            langMatch=re.search(r'\bhighlight-(?:source|text)-([a-z0-9_+-]+)\b', cls, flags=re.IGNORECASE)
+            lang=langMatch.group(1) if langMatch else ""
+            return buildBlock(lang, inner, extraHighlightClass=cls)
+
+        post_body=highlightPattern.sub(replaceHighlight, post_body)
+
+        plainPattern=re.compile(
+            r'<pre\s+class="notranslate">\s*<code\b([^>]*)>(.*?)</code>\s*</pre>',
+            flags=re.IGNORECASE|re.DOTALL
+        )
+        def replacePlain(match):
+            codeAttrs=match.group(1) or ""
+            inner=match.group(2)
+            langMatch=re.search(r'language-([a-z0-9_+-]+)', codeAttrs, flags=re.IGNORECASE)
+            lang=langMatch.group(1) if langMatch else ""
+            return buildBlock(lang, inner)
+
+        # Only transform plain <pre> blocks that are not already wrapped inside .code-block-body
+        parts=re.split(r'(<div class="code-block-body">.*?</div>)', post_body, flags=re.DOTALL)
+        for idx in range(0, len(parts), 2):
+            parts[idx]=plainPattern.sub(replacePlain, parts[idx])
+        return "".join(parts)
+
+    def ensureArticleFontSource(self):
+        if self._articleFontSourceTried:
+            return self._articleFontSourcePath
+        self._articleFontSourceTried=True
+        configuredPath=str(self.blogBase.get("articleFontSourcePath") or "").strip()
+        if configuredPath and os.path.exists(configuredPath):
+            self._articleFontSourcePath=configuredPath
+            return configuredPath
+        url=str(self.blogBase.get("articleFontSourceUrl") or "").strip()
+        if not url:
+            return None
+        parsed=urllib.parse.urlparse(url)
+        basename=os.path.basename(parsed.path) or "article-font.ttf"
+        key=hashlib.sha256(url.encode("utf-8")).hexdigest()[:12]
+        cachedPath=os.path.join(self.font_cache_dir, f"{key}-{basename}")
+        if os.path.exists(cachedPath) and os.path.getsize(cachedPath)>1024:
+            self._articleFontSourcePath=cachedPath
+            return cachedPath
+        tmpPath=cachedPath+f".{os.getpid()}.tmp"
+        try:
+            print(f"Downloading article font source: {url}")
+            response=requests.get(url, headers={"User-Agent":"Gmeek font subsetter"}, stream=True, timeout=(10, 120))
+            response.raise_for_status()
+            with open(tmpPath, "wb") as f:
+                for chunk in response.iter_content(chunk_size=131072):
+                    if chunk:
+                        f.write(chunk)
+            os.replace(tmpPath, cachedPath)
+            self._articleFontSourcePath=cachedPath
+            return cachedPath
+        except Exception as exc:
+            print(f"[Gmeek font] source font unavailable, falling back to static subsets: {exc}")
+            if os.path.exists(tmpPath):
+                try:
+                    os.remove(tmpPath)
+                except OSError:
+                    pass
+            return None
+
+    def articleFontSlug(self, issue):
+        htmlDir=str(issue.get("htmlDir", ""))
+        stem=os.path.splitext(os.path.basename(htmlDir))[0]
+        return re.sub(r'[^a-zA-Z0-9_-]', '-', stem) or "article"
+
+    def buildArticleFontSubset(self, issue, post_body):
+        if self.blogBase.get("articleFontSubset", 0)!=1 or issue.get("isSinglePage", False):
+            return ""
+        try:
+            from fontTools.subset import Subsetter, Options, load_font, save_font
+        except Exception as exc:
+            print(f"[Gmeek font] fontTools unavailable, falling back: {exc}")
+            return ""
+        sourcePath=self.ensureArticleFontSource()
+        if not sourcePath:
+            return ""
+
+        textParts=[
+            issue.get("postTitle", ""),
+            issue.get("description", ""),
+            issue.get("author", ""),
+            " ".join(issue.get("labels", [])),
+            re.sub(r'<[^>]+>', ' ', post_body or ""),
+            "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+            "，。！？、；：‘’“”（）【】《》—…·-.,!?;:'\"()[]{}<>/@#$%^&*+=_|\\~` "
+        ]
+        rawText=html.unescape("".join(textParts))
+        uniqueChars="".join(sorted({ch for ch in rawText if ord(ch)>=0x20}))
+        if not uniqueChars:
+            return ""
+
+        subsetKey=hashlib.sha256((os.path.basename(sourcePath)+"\0"+uniqueChars).encode("utf-8")).hexdigest()[:16]
+        cachedWoff2=os.path.join(self.font_subset_cache_dir, f"{subsetKey}.woff2")
+        if not (os.path.exists(cachedWoff2) and os.path.getsize(cachedWoff2)>256):
+            tmpWoff2=cachedWoff2+f".{os.getpid()}.tmp"
+            try:
+                options=Options()
+                options.flavor="woff2"
+                options.layout_features=["*"]
+                options.desubroutinize=True
+                options.hinting=False
+                font=load_font(sourcePath, options)
+                subsetter=Subsetter(options=options)
+                subsetter.populate(text=uniqueChars)
+                subsetter.subset(font)
+                save_font(font, tmpWoff2, options)
+                font.close()
+                os.replace(tmpWoff2, cachedWoff2)
+            except Exception as exc:
+                print(f"[Gmeek font] subset build failed for {issue.get('postTitle')}: {exc}")
+                if os.path.exists(tmpWoff2):
+                    try:
+                        os.remove(tmpWoff2)
+                    except OSError:
+                        pass
+                return ""
+
+        fontsDir=os.path.join(self.root_dir, "fonts")
+        os.makedirs(fontsDir, exist_ok=True)
+        slug=self.articleFontSlug(issue)
+        targetName=f"post-{slug}.woff2"
+        targetPath=os.path.join(fontsDir, targetName)
+        shutil.copyfile(cachedWoff2, targetPath)
+        sizeKb=os.path.getsize(targetPath)/1024.0
+        print(f"Created per-article font subset: fonts/{targetName} ({len(uniqueChars)} chars, {sizeKb:.1f} KB)")
+        return f"{self.sitePath('fonts/' + targetName)}?v={subsetKey[:10]}"
 
     def imageDimensionsFromBytes(self, data):
         if len(data)>=24 and data.startswith(b"\x89PNG\r\n\x1a\n"):
@@ -512,12 +786,43 @@ class GMEEK():
                 dimensions=executor.map(self.getImageDimensions, image_urls.keys())
                 image_urls=dict(zip(image_urls.keys(), dimensions))
 
+        def rewriteCamoAnchor(match):
+            anchorHtml=match.group(0)
+            canonicalMatch=re.search(r'\sdata-canonical-src\s*=\s*(["\'])(.*?)\1', anchorHtml, flags=re.IGNORECASE|re.DOTALL)
+            if not canonicalMatch:
+                return anchorHtml
+            canonical=canonicalMatch.group(2)
+            return re.sub(
+                r'(<a\b[^>]*\shref\s*=\s*)(["\'])https://camo\.githubusercontent\.com/[^"\']+\2',
+                lambda m: m.group(1)+m.group(2)+canonical+m.group(2),
+                anchorHtml,
+                count=1,
+                flags=re.IGNORECASE
+            )
+
+        post_body=re.sub(
+            r'<a\b[^>]*href\s*=\s*["\']https://camo\.githubusercontent\.com/[^>]*>\s*<img\b[^>]*>\s*</a>',
+            rewriteCamoAnchor,
+            post_body,
+            flags=re.IGNORECASE|re.DOTALL
+        )
+
         image_index=0
         def add_attributes(match):
             nonlocal image_index
             tag=match.group(0)
             is_priority=image_index==0
             image_index+=1
+            canonical=get_attr(tag, "data-canonical-src")
+            if canonical and re.search(r'\ssrc\s*=\s*["\']https://camo\.githubusercontent\.com/', tag, flags=re.IGNORECASE):
+                escapedCanonical=html.escape(canonical, quote=True)
+                tag=re.sub(
+                    r'(\ssrc\s*=\s*)(["\']).*?\2',
+                    lambda m: m.group(1)+'"'+escapedCanonical+'"',
+                    tag,
+                    count=1,
+                    flags=re.IGNORECASE|re.DOTALL
+                )
             attributes=[]
             if not re.search(r"\sloading\s*=", tag, flags=re.IGNORECASE):
                 attributes.append('loading="{}"'.format("eager" if is_priority else "lazy"))
@@ -598,20 +903,90 @@ class GMEEK():
             }, ensure_ascii=False, sort_keys=True)
         return state
 
+    def tagFileName(self, label):
+        cleaned=re.sub(r'[<>:/\\|?*\"]|[\0-\31]', '-', str(label or "").strip())
+        return cleaned.strip('.') or "tag"
+
+    def tagRelativeUrl(self, label):
+        return "tag/{}.html".format(urllib.parse.quote(self.tagFileName(label)))
+
+    def breadcrumbJsonLd(self, items):
+        return {
+            "@context":"https://schema.org",
+            "@type":"BreadcrumbList",
+            "itemListElement":[
+                {
+                    "@type":"ListItem",
+                    "position":idx,
+                    "name":name,
+                    "item":url
+                }
+                for idx, (name, url) in enumerate(items, start=1)
+            ]
+        }
+
+    def websiteJsonLd(self):
+        lang="zh-CN" if self.blogBase.get("i18n")=="CN" else ("ru" if self.blogBase.get("i18n")=="RU" else "en")
+        return {
+            "@context":"https://schema.org",
+            "@type":"WebSite",
+            "name":self.blogBase["title"],
+            "alternateName":self.blogBase["displayTitle"],
+            "url":self.blogBase["homeUrl"]+"/",
+            "description":self.blogBase.get("subTitle", ""),
+            "inLanguage":lang,
+            "potentialAction":{
+                "@type":"SearchAction",
+                "target":{
+                    "@type":"EntryPoint",
+                    "urlTemplate":self.blogBase["homeUrl"]+"/tag.html#{search_term_string}"
+                },
+                "query-input":"required name=search_term_string"
+            }
+        }
+
+    def absolutizeHtmlUrls(self, markup):
+        home=self.blogBase["homeUrl"].rstrip('/')
+        def repl(match):
+            attr, quote, val=match.group(1), match.group(2), match.group(3)
+            if not val or val.startswith(("#", "mailto:", "tel:", "javascript:", "data:", "//")) or re.match(r"^https?://", val, flags=re.IGNORECASE):
+                return match.group(0)
+            if val.startswith("/"):
+                return f'{attr}{quote}{home}{val}{quote}'
+            return f'{attr}{quote}{home}/{val}{quote}'
+        return re.sub(r'(\b(?:src|href)\s*=\s*)(["\'])([^"\']+)\2', repl, markup, flags=re.IGNORECASE)
+
+    def renderMarkdownBodyForIssue(self, issue):
+        mdFileName=re.sub(r'[<>:/\\|?*\"]|[\0-\31]', '-', issue["postTitle"])
+        mdPath=self.backup_dir+mdFileName+".md"
+        if not os.path.exists(mdPath):
+            return ""
+        with open(mdPath, 'r', encoding='UTF-8') as f:
+            rawMd=f.read()
+        _, contentBody=self.parsePostConfig(rawMd)
+        post_body=self.markdown2html(contentBody)
+        if '<code class="notranslate">Gmeek-html' in post_body:
+            post_body=re.sub(r'<code class="notranslate">Gmeek-html(.*?)</code>', lambda match: html.unescape(match.group(1)), post_body, flags=re.DOTALL)
+        post_body=self.optimizePostImages(post_body)
+        return post_body
+
     def createPostHtml(self,issue):
         mdFileName=re.sub(r'[<>:/\\|?*\"]|[\0-\31]', '-', issue["postTitle"])
-        f = open(self.backup_dir+mdFileName+".md", 'r', encoding='UTF-8')
-        post_body=self.markdown2html(f.read())
-        f.close()
+        with open(self.backup_dir+mdFileName+".md", 'r', encoding='UTF-8') as f:
+            raw_md=f.read()
+        _, content_md=self.parsePostConfig(raw_md)
+        post_body=self.markdown2html(content_md)
         postBase=self.blogBase.copy()
+        post_style=issue["style"]
+        post_script=issue["script"]
 
         if '<math-renderer' in post_body:
             post_body=re.sub(r'<math-renderer.*?>','',post_body)
             post_body=re.sub(r'</math-renderer>','',post_body)
-            issue["script"]=issue["script"]+'<script>MathJax = {tex: {inlineMath: [["$", "$"]]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>'
+            post_script=post_script+'<script>MathJax = {tex: {inlineMath: [["$", "$"]]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>'
         
         if '<p class="markdown-alert-title">' in post_body:
-            issue["style"]=issue["style"]+'<style>.markdown-alert{padding:0.5rem 1rem;margin-bottom:1rem;border-left:.25em solid var(--borderColor-default,var(--color-border-default));}.markdown-alert .markdown-alert-title {display:flex;font-weight:var(--base-text-weight-medium,500);align-items:center;line-height:1;}.markdown-alert>:first-child {margin-top:0;}.markdown-alert>:last-child {margin-bottom:0;}</style>'
+            post_style=post_style+'<style>.markdown-alert{padding:0.5rem 1rem;margin-bottom:1rem;border-left:.25em solid var(--site-alert-border,var(--borderColor-default,var(--color-border-default)));}.markdown-alert .markdown-alert-title{display:flex;font-weight:var(--base-text-weight-medium,600);align-items:center;line-height:1.25;}.markdown-alert>:first-child{margin-top:0;}.markdown-alert>:last-child{margin-bottom:0;}</style>'
             alerts = {
                 'note': 'accent',
                 'tip': 'success',
@@ -622,12 +997,12 @@ class GMEEK():
 
             for alert, style in alerts.items():
                 if f'markdown-alert-{alert}' in post_body:
-                    issue["style"] += (
+                    post_style += (
                         f'<style>.markdown-alert.markdown-alert-{alert} {{'
-                        f'border-left-color:var(--borderColor-{style}-emphasis, var(--color-{style}-emphasis));'
-                        f'background-color:var(--color-{style}-subtle);}}'
+                        f'border-left-color:var(--site-alert-{alert}-border,var(--borderColor-{style}-emphasis,var(--color-{style}-emphasis)));'
+                        f'background-color:var(--site-alert-{alert}-bg,var(--color-{style}-subtle));}}'
                         f'.markdown-alert.markdown-alert-{alert} .markdown-alert-title {{'
-                        f'color: var(--fgColor-{style},var(--color-{style}-fg));}}</style>'
+                        f'color:var(--site-alert-{alert}-ink,var(--fgColor-{style},var(--color-{style}-fg)));}}</style>'
                     )
 
         if '<code class="notranslate">Gmeek-html' in post_body:
@@ -635,24 +1010,49 @@ class GMEEK():
 
         post_body=self.normalizePostHeadingLevels(post_body)
         post_body=self.optimizePostImages(post_body)
+        post_body=self.wrapImageFigures(post_body)
+        self._renderedBodies[issue["htmlDir"]]=self.absolutizeHtmlUrls(post_body)
+
+        hasCodeBlock='<pre class="notranslate">' in post_body or '<div class="highlight' in post_body
+        if hasCodeBlock:
+            hasHighlight='<div class="highlight' in post_body
+            post_body=self.enhancePostCodeBlocks(post_body)
+            keys=['sun','moon','sync','home','search','github','copy','check','link','rss']
+            postBase["highlight"]=1 if hasHighlight else 2
+        else:
+            keys=['sun','moon','sync','home','search','github','link','rss']
+            postBase["highlight"]=0
+
         isSinglePage=issue.get("isSinglePage", False)
+        singlePageLabel=issue.get("singlePageLabel") or (issue["labels"][0] if (isSinglePage and issue.get("labels")) else "")
         postBase["isArticle"]=not isSinglePage
+        postBase["singlePageLabel"]=singlePageLabel
+        postBase["pageClass"]=f"site-page-single site-page-{singlePageLabel}" if isSinglePage else "site-page-article"
         postBase["isPreview"]=issue.get("isPreview", False)
         postBase["robots"]="noindex,nofollow" if (postBase["isPreview"] or self.blogBase.get("previewMode")) else "index,follow"
         postBase["postTitle"]=issue["postTitle"]
         postBase["postUrl"]=self.absoluteUrl(issue["postUrl"])
         postBase["canonicalUrl"]=postBase["postUrl"]
         postBase["description"]=issue["description"]
+        postBase["coverImage"]=self.absoluteUrl(issue["coverImage"]) if issue.get("coverImage") else ""
         postBase["ogImage"]=self.absoluteUrl(issue["ogImage"])
         postBase["postBody"]=post_body
         postBase["commentNum"]=issue["commentNum"]
-        postBase["style"]=issue["style"]
-        postBase["script"]=issue["script"]
+        postBase["style"]=post_style
+        postBase["script"]=post_script
         postBase["head"]=issue["head"]
         postBase["top"]=issue["top"]
         postBase["postSourceUrl"]=issue["postSourceUrl"]
         postBase["repoName"]=self.options.repo_name
         postBase["labels"]=issue["labels"]
+        postBase["labelLinks"]=[
+            {
+                "name":label,
+                "url":f"{self.blogBase['homeUrl']}/{self.tagRelativeUrl(label)}",
+                "color":self.blogBase["labelColorDict"].get(label, "#1d6b7d")
+            }
+            for label in issue["labels"]
+        ]
         postBase["author"]=issue["author"]
         postBase["wordCount"]=issue["wordCount"]
         postBase["readingTime"]=issue["readingTime"]
@@ -663,6 +1063,7 @@ class GMEEK():
         postBase["previousPost"]=issue.get("previousPost")
         postBase["nextPost"]=issue.get("nextPost")
         postBase["relatedPosts"]=issue.get("relatedPosts", [])
+        postBase["articleFontSubsetUrl"]=self.buildArticleFontSubset(issue, post_body)
         postBase["articleJsonLd"]={
             "@context":"https://schema.org",
             "@type":"BlogPosting",
@@ -675,26 +1076,86 @@ class GMEEK():
             "author":{"@type":"Person","name":issue["author"]},
             "publisher":{"@type":"Organization","name":self.blogBase["title"],"logo":{"@type":"ImageObject","url":self.absoluteUrl(self.blogBase["avatarUrl"])}}
         }
+        breadcrumbItems=[(self.i18n["home"], self.blogBase["homeUrl"]+"/")]
+        if not isSinglePage and issue.get("labels"):
+            primaryLabel=issue["labels"][0]
+            breadcrumbItems.append((primaryLabel, f"{self.blogBase['homeUrl']}/{self.tagRelativeUrl(primaryLabel)}"))
+        breadcrumbItems.append((issue["postTitle"], postBase["postUrl"]))
+        postBase["breadcrumbJsonLd"]=self.breadcrumbJsonLd(breadcrumbItems)
         
         if isSinglePage:
             postBase["bottomText"]=''
 
-        if '<pre class="notranslate">' in post_body:
-            keys=['sun','moon','sync','home','search','github','copy','check','link','rss']
-            if '<div class="highlight' in post_body:
-                postBase["highlight"]=1
-            else:
-                postBase["highlight"]=2
-        else:
-            keys=['sun','moon','sync','home','search','github','link','rss']
-            postBase["highlight"]=0
-
         if self.blogBase.get("archivePage", 1)==1:
             keys.append('archive')
+        keys=list(OrderedDict.fromkeys(keys + list(self.blogBase.get("singlePage", []))))
 
-        postIcon=dict(zip(keys, map(IconBase.get, keys)))
+        postIcon={**{k: IconBase.get(k, '') for k in keys}, **self.blogBase.get("iconList", {})}
         self.renderHtml('post.html',postBase,{},issue["htmlDir"],postIcon)
         print("create postPage title=%s file=%s " % (issue["postTitle"],issue["htmlDir"]))
+
+    def createTagPages(self, icon):
+        tagDir=os.path.join(self.root_dir, "tag")
+        if os.path.exists(tagDir):
+            shutil.rmtree(tagDir)
+        posts=sorted(
+            [item for item in self.blogBase["postListJson"].values() if not item.get("isPreview")],
+            key=lambda item:(item.get("top", 0), item["createdAt"]),
+            reverse=True
+        )
+        tagGroups={}
+        for post in posts:
+            for label in post.get("labels", []):
+                tagGroups.setdefault(label, []).append(post)
+        if not tagGroups:
+            return
+        os.makedirs(tagDir, exist_ok=True)
+        sortedTags=sorted(tagGroups.items(), key=lambda entry:(-len(entry[1]), entry[0]))
+        allTagSummary=[
+            {
+                "name":name,
+                "count":len(items),
+                "color":self.blogBase["labelColorDict"].get(name, "#1d6b7d"),
+                "url":f"{self.blogBase['homeUrl']}/{self.tagRelativeUrl(name)}"
+            }
+            for name, items in sortedTags
+        ]
+        for label, tagPosts in sortedTags:
+            fileName=self.tagFileName(label)
+            relUrl=self.tagRelativeUrl(label)
+            htmlPath=os.path.join(tagDir, f"{fileName}.html")
+            tagBase=self.blogBase.copy()
+            tagBase["pageClass"]="site-page-tag site-page-tag-detail"
+            tagBase["tagName"]=label
+            tagBase["tagColor"]=self.blogBase["labelColorDict"].get(label, "#1d6b7d")
+            tagBase["tagPosts"]=tagPosts
+            tagBase["allTags"]=allTagSummary
+            tagBase["totalPostCount"]=len(posts)
+            tagBase["canonicalUrl"]=f"{self.blogBase['homeUrl']}/{relUrl}"
+            tagBase["robots"]="noindex,nofollow" if self.blogBase.get("previewMode") else "index,follow"
+            tagBase["breadcrumbJsonLd"]=self.breadcrumbJsonLd([
+                (self.i18n["home"], self.blogBase["homeUrl"]+"/"),
+                (self.i18n["tags"], self.blogBase["homeUrl"]+"/tag.html"),
+                (label, tagBase["canonicalUrl"])
+            ])
+            self.renderHtml('tag_detail.html', tagBase, {}, htmlPath, icon)
+            print("create "+htmlPath)
+
+    def buildPageTagStats(self, onePageList):
+        counts={}
+        for post in onePageList.values():
+            for label in post.get("labels", []):
+                counts[label]=counts.get(label, 0)+1
+        if len(counts)<2:
+            return []
+        return [
+            {
+                "name":name,
+                "count":count,
+                "color":self.blogBase["labelColorDict"].get(name, "#1d6b7d")
+            }
+            for name, count in sorted(counts.items(), key=lambda entry:(-entry[1], entry[0]))
+        ]
 
     def createPlistHtml(self):
         self.blogBase["postListJson"]=dict(sorted(self.blogBase["postListJson"].items(),key=lambda x:(x[1]["top"],x[1]["createdAt"]),reverse=True))#使列表由时间排序
@@ -702,9 +1163,9 @@ class GMEEK():
             if re.match(r"^page\d+\.html$", fileName):
                 os.remove(os.path.join(self.root_dir, fileName))
         keys=list(OrderedDict.fromkeys(['sun', 'moon','sync', 'home', 'search', 'rss', 'upload', 'pin', 'post', 'archive', 'link'] + self.blogBase["singlePage"]))
-        plistIcon={**dict(zip(keys, map(IconBase.get, keys))),**self.blogBase["iconList"]}
-        keys=['sun','moon','sync','home','search','post','archive','link','rss']
-        tagIcon=dict(zip(keys, map(IconBase.get, keys)))
+        plistIcon={**{k: IconBase.get(k, '') for k in keys}, **self.blogBase["iconList"]}
+        keys=['sun','moon','sync','home','search','post','pin','archive','link','rss']
+        tagIcon={k: IconBase.get(k, '') for k in keys}
         self.blogBase["robots"]="noindex,nofollow" if self.blogBase.get("previewMode") else "index,follow"
 
         postNum=len(self.blogBase["postListJson"])
@@ -728,8 +1189,12 @@ class GMEEK():
                     self.blogBase["nextUrl"]="disabled"
 
                 pagePath=htmlDir[len(self.root_dir):]
-                self.blogBase["canonicalUrl"]=self.blogBase["homeUrl"]+("/" if pagePath=="index.html" else "/"+pagePath)
-                self.renderHtml('plist.html',self.blogBase,onePageList,htmlDir,plistIcon)
+                pageBase=self.blogBase.copy()
+                pageBase["pageClass"]="site-page-home"
+                pageBase["canonicalUrl"]=self.blogBase["homeUrl"]+("/" if pagePath=="index.html" else "/"+pagePath)
+                pageBase["pageTagStats"]=self.buildPageTagStats(onePageList)
+                pageBase["websiteJsonLd"]=self.websiteJsonLd() if pageFlag==0 else None
+                self.renderHtml('plist.html',pageBase,onePageList,htmlDir,plistIcon)
                 print("create "+htmlDir)
                 break
             else:
@@ -748,16 +1213,24 @@ class GMEEK():
                     self.blogBase["nextUrl"]="/page%d.html" % (pageFlag+2)
 
                 pagePath=htmlDir[len(self.root_dir):]
-                self.blogBase["canonicalUrl"]=self.blogBase["homeUrl"]+("/" if pagePath=="index.html" else "/"+pagePath)
-                self.renderHtml('plist.html',self.blogBase,onePageList,htmlDir,plistIcon)
+                pageBase=self.blogBase.copy()
+                pageBase["pageClass"]="site-page-home"
+                pageBase["canonicalUrl"]=self.blogBase["homeUrl"]+("/" if pagePath=="index.html" else "/"+pagePath)
+                pageBase["pageTagStats"]=self.buildPageTagStats(onePageList)
+                pageBase["websiteJsonLd"]=self.websiteJsonLd() if pageFlag==0 else None
+                self.renderHtml('plist.html',pageBase,onePageList,htmlDir,plistIcon)
                 print("create "+htmlDir)
 
             pageFlag=pageFlag+1
 
-        self.blogBase["canonicalUrl"]=self.blogBase["homeUrl"]+"/tag.html"
-        self.blogBase["robots"]="noindex,nofollow" if self.blogBase.get("previewMode") else "noindex,follow"
-        self.renderHtml('tag.html',self.blogBase,onePageList,self.root_dir+"tag.html",tagIcon)
+        tagBase=self.blogBase.copy()
+        tagBase["pageClass"]="site-page-tag"
+        tagBase["canonicalUrl"]=self.blogBase["homeUrl"]+"/tag.html"
+        tagBase["robots"]="noindex,nofollow" if self.blogBase.get("previewMode") else "noindex,follow"
+        self.renderHtml('tag.html',tagBase,onePageList,self.root_dir+"tag.html",tagIcon)
         print("create tag.html")
+
+        self.createTagPages(tagIcon)
 
         if self.blogBase.get("archivePage", 1)==1:
             self.createArchiveHtml(tagIcon)
@@ -769,9 +1242,14 @@ class GMEEK():
             year=issue["createdDate"][:4]
             archive.setdefault(year, []).append(issue)
         archiveBase=self.blogBase.copy()
+        archiveBase["pageClass"]="site-page-archive"
         archiveBase["canonicalUrl"]=self.blogBase["homeUrl"]+"/archive.html"
         archiveBase["robots"]="noindex,nofollow" if self.blogBase.get("previewMode") else "index,follow"
         archiveBase["archive"]=archive
+        archiveBase["breadcrumbJsonLd"]=self.breadcrumbJsonLd([
+            (self.i18n["home"], self.blogBase["homeUrl"]+"/"),
+            (self.i18n["Archive"], archiveBase["canonicalUrl"])
+        ])
         self.renderHtml('archive.html',archiveBase,{},self.root_dir+"archive.html",icon)
         print("create archive.html")
 
@@ -786,22 +1264,39 @@ class GMEEK():
         feed.managingEditor(self.blogBase["title"])
         feed.webMaster(self.blogBase["title"])
         feed.ttl("60")
+        useFullContent=bool(self.blogBase.get("rssFullContent", 1))
+
+        def getFullHtml(issue):
+            htmlDir=issue.get("htmlDir", "")
+            if htmlDir in self._renderedBodies:
+                return self._renderedBodies[htmlDir]
+            try:
+                rendered=self.absolutizeHtmlUrls(self.renderMarkdownBodyForIssue(issue))
+                self._renderedBodies[htmlDir]=rendered
+                return rendered
+            except Exception as exc:
+                print(f"[Gmeek rss] fallback to summary for {issue.get('postTitle')}: {exc}")
+                return ""
+
+        def appendFeedItem(issue):
+            item=feed.add_item()
+            postLink=self.blogBase["homeUrl"]+"/"+issue["postUrl"]
+            item.guid(postLink,permalink=True)
+            item.title(issue["postTitle"])
+            fullHtml=getFullHtml(issue) if useFullContent else ""
+            if fullHtml:
+                item.description(fullHtml)
+                item.content(fullHtml, type="CDATA")
+            else:
+                item.description(issue["description"])
+            item.link(href=postLink)
+            item.pubDate(time.strftime("%a, %d %b %Y %H:%M:%S +0000", time.gmtime(issue["createdAt"])))
 
         for num in self.blogBase["singeListJson"]:
-            item=feed.add_item()
-            item.guid(self.blogBase["homeUrl"]+"/"+self.blogBase["singeListJson"][num]["postUrl"],permalink=True)
-            item.title(self.blogBase["singeListJson"][num]["postTitle"])
-            item.description(self.blogBase["singeListJson"][num]["description"])
-            item.link(href=self.blogBase["homeUrl"]+"/"+self.blogBase["singeListJson"][num]["postUrl"])
-            item.pubDate(time.strftime("%a, %d %b %Y %H:%M:%S +0000", time.gmtime(self.blogBase["singeListJson"][num]["createdAt"])))
+            appendFeedItem(self.blogBase["singeListJson"][num])
 
         for num in self.blogBase["postListJson"]:
-            item=feed.add_item()
-            item.guid(self.blogBase["homeUrl"]+"/"+self.blogBase["postListJson"][num]["postUrl"],permalink=True)
-            item.title(self.blogBase["postListJson"][num]["postTitle"])
-            item.description(self.blogBase["postListJson"][num]["description"])
-            item.link(href=self.blogBase["homeUrl"]+"/"+self.blogBase["postListJson"][num]["postUrl"])
-            item.pubDate(time.strftime("%a, %d %b %Y %H:%M:%S +0000", time.gmtime(self.blogBase["postListJson"][num]["createdAt"])))
+            appendFeedItem(self.blogBase["postListJson"][num])
 
         if self.oldFeedString!='':
             feed.rss_file(self.root_dir+'new.xml')
@@ -847,6 +1342,12 @@ class GMEEK():
         for fileName in os.listdir(self.root_dir):
             if re.match(r"^page\d+\.html$", fileName):
                 entries[self.blogBase["homeUrl"]+"/"+fileName]=self.isoDate(latest)[:10]
+        tagLatest={}
+        for issue in publicPosts:
+            for label in issue.get("labels", []):
+                tagLatest[label]=max(tagLatest.get(label, 0), issue["updatedAt"])
+        for label, updated in sorted(tagLatest.items()):
+            entries[f"{self.blogBase['homeUrl']}/{self.tagRelativeUrl(label)}"]=self.isoDate(updated)[:10]
         for issue in publicPages+publicPosts:
             entries[self.absoluteUrl(issue["postUrl"])]=issue["updatedDate"]
 
@@ -868,9 +1369,21 @@ class GMEEK():
             paths.add(self.sitePath(issue["postUrl"]))
 
         configured=list(self.blogBase.get("pwaAssets", []))
-        configured.extend([self.blogBase.get("avatarUrl", ""),self.blogBase.get("faviconUrl", "")])
+        configured.extend([
+            self.blogBase.get("avatarUrl", ""),
+            self.blogBase.get("faviconUrl", ""),
+            self.blogBase.get("faviconSvg", ""),
+            self.blogBase.get("appleTouchIcon", "")
+        ])
+        for iconItem in self.blogBase.get("pwaIcons", []) or []:
+            if isinstance(iconItem, dict) and iconItem.get("src"):
+                configured.append(iconItem["src"])
         for field in ("primerCSS","allHead"):
-            configured.extend(re.findall(r"(?:src|href)\s*=\s*['\"]([^'\"]+)['\"]", str(self.blogBase.get(field, "")), flags=re.IGNORECASE))
+            rawField=str(self.blogBase.get(field, ""))
+            for tag in re.findall(r"<(?:link|script)\b[^>]*>", rawField, flags=re.IGNORECASE):
+                if re.search(r"\brel\s*=\s*['\"]preload['\"]", tag, flags=re.IGNORECASE):
+                    continue
+                configured.extend(re.findall(r"(?:src|href)\s*=\s*['\"]([^'\"]+)['\"]", tag, flags=re.IGNORECASE))
         homeOrigin=urllib.parse.urlsplit(self.blogBase["homeUrl"]).netloc
         for asset in configured:
             if not asset or str(asset).startswith(("data:", "//")):
@@ -887,7 +1400,12 @@ class GMEEK():
         return sorted(paths)
 
     def createPwaFiles(self):
-        icon=self.blogBase.get("pwaIcon") or self.blogBase.get("faviconUrl") or self.blogBase.get("avatarUrl")
+        configuredIcons=self.blogBase.get("pwaIcons") or []
+        if configuredIcons:
+            icons=configuredIcons
+        else:
+            icon=self.blogBase.get("pwaIcon") or self.blogBase.get("faviconUrl") or self.blogBase.get("avatarUrl")
+            icons=[{"src":icon,"sizes":self.blogBase.get("pwaIconSizes", "any"),"type":"image/webp" if str(icon).lower().endswith(".webp") else "image/png"}]
         manifest={
             "name":self.blogBase["title"],
             "short_name":self.blogBase["displayTitle"],
@@ -897,7 +1415,7 @@ class GMEEK():
             "display":"standalone",
             "background_color":self.blogBase["backgroundColor"],
             "theme_color":self.blogBase["themeColor"],
-            "icons":[{"src":icon,"sizes":self.blogBase.get("pwaIconSizes", "any"),"type":"image/webp" if str(icon).lower().endswith(".webp") else "image/png"}]
+            "icons":icons
         }
         with open(self.root_dir+"manifest.webmanifest", "w", encoding="utf-8", newline="\n") as manifestFile:
             json.dump(manifest, manifestFile, ensure_ascii=False, indent=2)
@@ -1045,6 +1563,7 @@ self.addEventListener('fetch', event => {{
         issueJson["htmlDir"]=gen_Html
         issueJson["labels"]=labels
         issueJson["isSinglePage"]=bool(singleLabel)
+        issueJson["singlePageLabel"]=singleLabel or ""
         issueJson["isPreview"]=bool(publication.get("preview", False))
         issueJson["postTitle"]=issue.title
         issueJson["postUrl"]=urllib.parse.quote(gen_Html[len(self.root_dir):])
@@ -1082,7 +1601,9 @@ self.addEventListener('fetch', event => {{
         issueJson["style"]=self.blogBase["style"]+str(postConfig.get("style", ""))
         issueJson["script"]=self.blogBase["script"]+str(postConfig.get("script", ""))
         issueJson["head"]=self.blogBase["head"]+str(postConfig.get("head", ""))
-        issueJson["ogImage"]=postConfig.get("ogImage", self.blogBase["ogImage"])
+        coverImage=str(postConfig.get("coverImage") or postConfig.get("cover") or "").strip()
+        issueJson["coverImage"]=coverImage
+        issueJson["ogImage"]=postConfig.get("ogImage") or coverImage or self.blogBase["ogImage"]
 
         createdTime=datetime.datetime.fromtimestamp(createdAt, self.TZ)
         updatedTime=datetime.datetime.fromtimestamp(updatedAt, self.TZ)
@@ -1129,6 +1650,10 @@ self.addEventListener('fetch', event => {{
             htmlDir=issue.get("htmlDir")
             if htmlDir and os.path.exists(htmlDir):
                 os.remove(htmlDir)
+            if not issue.get("isSinglePage"):
+                subsetFont=os.path.join(self.root_dir, "fonts", f"post-{self.articleFontSlug(issue)}.woff2")
+                if os.path.exists(subsetFont):
+                    os.remove(subsetFont)
             mdFileName=re.sub(r'[<>:/\\|?*\"]|[\0-\31]', '-', issue.get("postTitle", ""))
             backupPath=self.backup_dir+mdFileName+".md"
             if os.path.exists(backupPath):

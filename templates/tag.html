@@ -15,19 +15,17 @@
 .subnav-search-input{width:auto;min-width:0;flex:1 1 auto;border-top-right-radius:0;border-bottom-right-radius:0;}
 .subnav-search button{flex:0 0 auto;padding:5px 12px;border-top-left-radius:0;border-bottom-left-radius:0;}
 
-.SideNav-icon{margin-right:16px}
-.Label{color: #fff;margin-left:4px;}
-#taglabel .Label {margin-bottom:8px;}
-.Counter{color:#fff;background-color:rgba(234, 238, 242, 0.5)}
+.SideNav-icon{margin-right:16px;}
+.Label{color:#fff;margin-left:4px;}
+#taglabel .Label{margin-bottom:8px;}
+.Counter{color:#fff;background-color:rgba(234,238,242,0.5);}
 
-.genTime{float: right;}
 .d-flex{min-width:0;}
-.listTitle{overflow:hidden;white-space:nowrap;text-overflow: ellipsis;max-width: 100%;}
+.listTitle{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%;}
 .listLabels{white-space:nowrap;}
 .searchStatus{font-size:18px;margin:16px 8px;color:var(--fgColor-muted,var(--color-fg-muted));}
 
 @media (max-width: 600px) {
-    body { padding: 8px;}
     .tagTitle{font-size:28px;white-space:normal;}
     .LabelTime{display:none;}
 }
@@ -42,7 +40,7 @@
         <input id="siteSearch" name="q" type="search" class="form-control subnav-search-input" aria-label="{{ i18n['Search'] }}" placeholder="{% if blogBase['i18n']=='CN' %}搜索标题、摘要或标签…{% else %}{{ i18n['Search'] }}{% endif %}" autocomplete="off" value="">
         <button class="btn search-submit" type="submit">{{ i18n['Search'] }}</button>
         <svg class="subnav-search-icon octicon octicon-search" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-            <path data-nav-icon="search" fill-rule="evenodd"></path>
+            <path d="{{ IconList.get('search', '') }}" fill-rule="evenodd"></path>
         </svg>
     </form>
     {{ site_navigation('search') }}
@@ -92,6 +90,7 @@ function createPostItem(post){
     svg.setAttribute('class','SideNav-icon octicon');
     svg.setAttribute('width','16');
     svg.setAttribute('height','16');
+    svg.setAttribute('viewBox','0 0 16 16');
     const path=document.createElementNS('http://www.w3.org/2000/svg','path');
     path.setAttribute('d',IconList.post);
     svg.appendChild(path);
@@ -112,7 +111,9 @@ function createPostItem(post){
     (post.labels || []).forEach(label=>{
         const badge=document.createElement('span');
         badge.className='Label LabelName';
-        badge.style.backgroundColor=searchState.labelColors[label] || '#57606a';
+        const color=searchState.labelColors[label] || '#57606a';
+        badge.style.setProperty('--tag-color',color);
+        badge.style.backgroundColor=color;
         badge.textContent=label;
         labels.appendChild(badge);
     });
@@ -233,6 +234,5 @@ fetch('postList.json',{headers:{Accept:'application/json'}})
         pageTitle.textContent=SEARCH_UI.search;
         setStatus(SEARCH_UI.loadFailed);
     });
-
 </script>
 {% endblock %}

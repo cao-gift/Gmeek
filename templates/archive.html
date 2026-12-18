@@ -6,6 +6,10 @@
 <meta property="og:description" content="{{ blogBase['subTitle']|e }}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ blogBase['canonicalUrl']|e }}">
+<meta property="og:image" content="{{ blogBase['ogImage']|e }}">
+{% if blogBase.get('breadcrumbJsonLd') -%}
+<script type="application/ld+json">{{ blogBase['breadcrumbJsonLd']|tojson }}</script>
+{%- endif %}
 <title>{{ i18n['Archive'] }} - {{ blogBase['title']|e }}</title>
 {% endblock %}
 
@@ -21,7 +25,6 @@
 .archiveDate,.archiveMeta{color:var(--fgColor-muted,var(--color-fg-muted));font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;}
 .archivePost{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 @media(max-width:600px){
-    body{padding:8px;}
     .archiveTitle{font-size:28px;}
     .archiveList li{grid-template-columns:86px minmax(0,1fr);}
     .archiveMeta{display:none;}

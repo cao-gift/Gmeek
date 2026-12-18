@@ -20,21 +20,33 @@
 {% for label in blogBase['labels'] -%}<meta property="article:tag" content="{{ label|e }}">{% endfor %}
 <script type="application/ld+json">{{ blogBase['articleJsonLd']|tojson }}</script>
 {% endif %}
-<title>{{ blogBase['postTitle']|e }}</title>
+{% if blogBase.get('breadcrumbJsonLd') -%}
+<script type="application/ld+json">{{ blogBase['breadcrumbJsonLd']|tojson }}</script>
+{%- endif %}
+{% if blogBase.get('articleFontSubsetUrl') -%}
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ blogBase['articleFontSubsetUrl']|e }}">
+<style data-article-font="subset">@font-face{font-family:"{{ blogBase['articleFontFamily']|e }}";src:url("{{ blogBase['articleFontSubsetUrl']|e }}") format("woff2");font-display:swap;font-weight:400;font-style:normal;}</style>
+{%- endif %}
+<title>{{ blogBase['postTitle']|e }} - {{ blogBase['title']|e }}</title>
 {% if blogBase['highlight']==1 and blogBase['highlightCSS'] %}{{ blogBase['highlightCSS'] }}{% endif %}
 {{ blogBase['head'] }}
 {% endblock %}
 
 {% block style %}
 <style>
-.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.headerBrand{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:700;font-size:16px;}
+.headerBrandAvatar{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 34px;}
 .title-right{display:flex;margin:auto 0 0 auto;}
 .title-right .circle{padding:14px 16px;}
-#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+.postHeader{margin:0 auto 24px;}
+.postCover{margin:0 0 20px;overflow:hidden;border-radius:14px;}
+.postCover img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;}
+.postHeaderLabels{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;}
+.postTitle{margin:0;font-size:clamp(26px,4.2vw,36px);font-weight:800;line-height:1.25;}
+#postBody{border-bottom:1px solid var(--color-border-default);padding-bottom:36px;}
 #postBody hr{height:2px;}
-.postMeta{display:flex;flex-wrap:wrap;gap:6px 16px;margin:-4px 0 20px;color:var(--fgColor-muted,var(--color-fg-muted));font-size:14px;}
+.postMeta{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;color:var(--fgColor-muted,var(--color-fg-muted));font-size:14px;}
 .postMeta span{white-space:nowrap;}
-.postMeta .postMetaSecondary{color:var(--fgColor-muted,var(--color-fg-muted));}
 .postNavigation{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px;}
 .postNavigation a,.relatedPosts a{display:block;padding:12px;border:1px solid var(--borderColor-muted,var(--color-border-muted));border-radius:6px;}
 .postNavigation a{display:flex;min-height:68px;flex-direction:column;justify-content:center;gap:5px;}
@@ -47,43 +59,47 @@
 #comments{margin-top:64px;}
 .g-emoji{font-size:24px;}
 @media (max-width: 600px) {
-    body {padding: 8px;}
-    .postTitle{font-size:24px;}
     .postNavigation{grid-template-columns:1fr;}
     .postNavigation .nextPost{text-align:left;}
 }
-{% if blogBase['highlight']!=0 -%}
-.copy-feedback {
-    display: none;
-    position: absolute;
-    top: 10px;
-    right: 50px;
-    color: var(--color-fg-on-emphasis);
-    background-color: var(--color-fg-muted);
-    border-radius: 3px;
-    padding: 5px 8px;
-    font-size: 12px;
-}{% endif %}
 </style>
 {{ blogBase['style'] }}
-
 {% endblock %}
+
 {% block header %}
-<h1 class="postTitle">{{ blogBase['postTitle']|e }}</h1>
+<a class="headerBrand" href="{{ blogBase['homeUrl'] }}" aria-label="{{ blogBase['title']|e }}">
+    <img class="headerBrandAvatar" src="{{ blogBase['avatarUrl']|e }}" alt="{{ blogBase['title']|e }}" width="34" height="34" loading="eager" decoding="async">
+    <span class="headerBrandTitle">{{ blogBase['title']|e }}</span>
+</a>
 <div class="title-right">
-    {{ site_navigation(showIssue=true) }}
+    {{ site_navigation(currentPage='' if blogBase['isArticle'] else blogBase['singlePageLabel'], showExtras=not blogBase['isArticle'], showIssue=true) }}
 </div>
 {% endblock %}
 
 {% block content %}
-{% if blogBase['isArticle'] %}
-<div class="postMeta" aria-label="文章元数据">
-    <span class="postMetaPrimary">{{ i18n['published'] }} <time datetime="{{ blogBase['datePublished']|e }}">{{ blogBase['createdDate']|e }}</time></span>
-    {% if blogBase['updatedDate'] != blogBase['createdDate'] %}<span class="postMetaSecondary">{{ i18n['updated'] }} <time datetime="{{ blogBase['dateModified']|e }}">{{ blogBase['updatedDate']|e }}</time></span>{% endif %}
-    <span class="postMetaSecondary">{{ i18n['author'] }} {{ blogBase['author']|e }}</span>
-    <span class="postMetaReading">{{ i18n['wordCount'] }} {{ blogBase['wordCount'] }} · {{ i18n['readingTime'] }} {{ blogBase['readingTime'] }} {{ i18n['minRead'] }}</span>
-</div>
-{% endif %}
+<header class="postHeader{% if not blogBase['isArticle'] %} is-single-page{% endif %}">
+    {% if blogBase.get('coverImage') %}
+    <figure class="postCover">
+        <img src="{{ blogBase['coverImage']|e }}" alt="{{ blogBase['postTitle']|e }}" loading="eager" decoding="async" fetchpriority="high">
+    </figure>
+    {% endif %}
+    {% if blogBase['isArticle'] and blogBase.get('labelLinks') %}
+    <div class="postHeaderLabels" aria-label="文章标签">
+        {% for tag in blogBase['labelLinks'] -%}
+        <a class="Label LabelName postTagLink" href="{{ tag['url']|e }}" style="--tag-color:{{ tag['color']|e }}">{{ tag['name']|e }}</a>
+        {%- endfor %}
+    </div>
+    {% endif %}
+    <h1 class="postTitle">{{ blogBase['postTitle']|e }}</h1>
+    {% if blogBase['isArticle'] %}
+    <div class="postMeta" aria-label="文章元数据">
+        <span class="postMetaPrimary">{{ i18n['published'] }} <time datetime="{{ blogBase['datePublished']|e }}">{{ blogBase['createdDate']|e }}</time></span>
+        {% if blogBase['updatedDate'] != blogBase['createdDate'] %}<span class="postMetaSecondary">{{ i18n['updated'] }} <time datetime="{{ blogBase['dateModified']|e }}">{{ blogBase['updatedDate']|e }}</time></span>{% endif %}
+        <span class="postMetaSecondary">{{ i18n['author'] }} {{ blogBase['author']|e }}</span>
+        <span class="postMetaReading">{{ i18n['wordCount'] }} {{ blogBase['wordCount'] }} · {{ i18n['readingTime'] }} {{ blogBase['readingTime'] }} {{ i18n['minRead'] }}</span>
+    </div>
+    {% endif %}
+</header>
 <article class="markdown-body" id="postBody">{{ blogBase['postBody'] }}</article>
 {% if blogBase['isArticle'] and blogBase['bottomText'] %}
 <aside class="postCopyright" aria-label="版权声明">
@@ -111,7 +127,7 @@
 {% endif %}
 {% if blogBase['needComment']==1 %}
 <section class="comments" id="comments" aria-label="{{ i18n['comments'] }}">
-    <button class="btn twikoo-load-button" id="twikooLoadButton" type="button">评论</button>
+    <button class="btn twikoo-load-button" id="twikooLoadButton" type="button">{% if blogBase['i18n']=='CN' %}加载评论区{% else %}{{ i18n['comments'] }}{% endif %}</button>
     <p class="twikoo-load-status" id="twikooLoadStatus" role="status" aria-live="polite"></p>
 </section>
 {% endif %}
@@ -123,7 +139,6 @@
 {% if not blogBase['twikooEnvId'] %}
 console.error("[Gmeek] 未配置 twikooEnvId，评论无法加载");
 {% else %}
-const comments=document.getElementById('comments');
 const commentButton=document.getElementById('twikooLoadButton');
 const commentStatus=document.getElementById('twikooLoadStatus');
 let commentLoading=false;
@@ -157,106 +172,75 @@ function loadTwikoo(){
     };
     document.head.appendChild(commentScript);
 }
-commentButton.addEventListener('click',loadTwikoo);
+if(commentButton) commentButton.addEventListener('click',loadTwikoo);
 {% endif %}
 {%- endif %}
 
 {% if blogBase['highlight']!=0 -%}
-document.addEventListener('DOMContentLoaded', () => {
-    const createClipboardHTML = (codeContent, additionalClasses = '') => `
-        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
-        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
-            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" tabindex="0" aria-label="复制代码" style="display: inherit;">
-                <svg height="16" width="16" class="octicon octicon-copy m-2" aria-hidden="true"><path d="${IconList["copy"]}"></path></svg>
-                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none" aria-hidden="true"><path d="${IconList["check"]}"></path></svg>
-            </clipboard-copy>
-            <div class="copy-feedback" role="status" aria-live="polite">已复制</div>
-        </div>
-    `;
-
-    const handleCodeElements = (selector = '') => {
-        document.querySelectorAll(selector).forEach(codeElement => {
-            const codeContent = codeElement.innerHTML;
-            const newStructure = document.createElement('div');
-            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
-            newStructure.innerHTML = createClipboardHTML(codeContent);
-
-            const parentElement = codeElement.parentElement;
-            if (selector.includes('highlight')) {
-                parentElement.insertBefore(newStructure, codeElement.nextSibling);
-                parentElement.removeChild(codeElement);
-            } else {
-                parentElement.parentElement.replaceChild(newStructure, parentElement);
-            }
-        });
-    };
-
-    handleCodeElements('pre.notranslate > code.notranslate');
-    handleCodeElements('div.highlight > pre.notranslate');
-
-    const writeClipboard = async text => {
-        if (navigator.clipboard && window.isSecureContext) {
+(function bindCodeBlocks(){
+    const article=document.getElementById('postBody');
+    if(!article)return;
+    const writeClipboard=async text=>{
+        if(navigator.clipboard && window.isSecureContext){
             await navigator.clipboard.writeText(text);
             return;
         }
-
-        const tempTextArea = document.createElement('textarea');
-        tempTextArea.value = text;
-        tempTextArea.setAttribute('readonly', '');
-        tempTextArea.style.position = 'fixed';
-        tempTextArea.style.opacity = '0';
-        document.body.appendChild(tempTextArea);
-        tempTextArea.select();
-        const copied = document.execCommand('copy');
-        document.body.removeChild(tempTextArea);
-        if (!copied) throw new Error('Clipboard copy failed');
+        const area=document.createElement('textarea');
+        area.value=text;
+        area.setAttribute('readonly','');
+        area.style.cssText='position:fixed;opacity:0';
+        document.body.appendChild(area);
+        area.select();
+        const ok=document.execCommand('copy');
+        document.body.removeChild(area);
+        if(!ok)throw new Error('Clipboard copy failed');
     };
-
-    let currentFeedback = null;
-    const copyCode = async copyButton => {
-        const codeElement = copyButton.closest('.snippet-clipboard-content').querySelector('pre code');
-        const codeContent = codeElement ? codeElement.innerText : '';
-        try {
-            await writeClipboard(codeContent);
-            const copyIcon = copyButton.querySelector('.octicon-copy');
-            const checkIcon = copyButton.querySelector('.octicon-check');
-            const copyFeedback = copyButton.nextElementSibling;
-
-            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
-            currentFeedback = copyFeedback;
-
-            copyIcon.classList.add('d-none');
-            checkIcon.classList.remove('d-none');
-            copyFeedback.textContent = '已复制';
-            copyFeedback.style.display = 'block';
-            copyButton.style.borderColor = 'var(--color-success-fg)';
-
-            setTimeout(() => {
-                copyIcon.classList.remove('d-none');
-                checkIcon.classList.add('d-none');
-                copyFeedback.style.display = 'none';
-                copyButton.style.borderColor = '';
-            }, 2000);
-        } catch (error) {
-            const copyFeedback = copyButton.nextElementSibling;
-            copyFeedback.textContent = '复制失败';
-            copyFeedback.style.display = 'block';
-            setTimeout(() => {copyFeedback.style.display = 'none';}, 2000);
-        }
-    };
-
-    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
-        copyButton.addEventListener('click', () => copyCode(copyButton));
-        copyButton.addEventListener('keydown', event => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                copyCode(copyButton);
+    let activeFeedback=null;
+    article.addEventListener('click',async event=>{
+        const toggleBtn=event.target.closest('.code-toggle-btn,.code-expand-more');
+        if(toggleBtn){
+            const block=toggleBtn.closest('.snippet-clipboard-content');
+            if(!block)return;
+            const collapsed=block.classList.toggle('is-collapsed');
+            const headerToggle=block.querySelector('.code-toggle-btn');
+            if(headerToggle){
+                headerToggle.setAttribute('aria-expanded',String(!collapsed));
+                headerToggle.textContent=collapsed ? (headerToggle.dataset.expandLabel || '展开') : (headerToggle.dataset.collapseLabel || '收起');
             }
-        });
+            return;
+        }
+        const copyButton=event.target.closest('.ClipboardButton');
+        if(!copyButton)return;
+        const block=copyButton.closest('.snippet-clipboard-content');
+        const codeEl=block && block.querySelector('pre code');
+        const feedback=block && block.querySelector('.copy-feedback');
+        try{
+            await writeClipboard(codeEl ? codeEl.innerText : '');
+            const copyIcon=copyButton.querySelector('.octicon-copy');
+            const checkIcon=copyButton.querySelector('.octicon-check');
+            if(activeFeedback && activeFeedback!==feedback) activeFeedback.classList.remove('is-visible');
+            activeFeedback=feedback;
+            if(copyIcon) copyIcon.classList.add('d-none');
+            if(checkIcon) checkIcon.classList.remove('d-none');
+            if(feedback){
+                feedback.textContent={{ i18n['copied']|tojson }};
+                feedback.classList.add('is-visible');
+            }
+            setTimeout(()=>{
+                if(copyIcon) copyIcon.classList.remove('d-none');
+                if(checkIcon) checkIcon.classList.add('d-none');
+                if(feedback) feedback.classList.remove('is-visible');
+            },2000);
+        }catch(err){
+            if(feedback){
+                feedback.textContent={{ i18n['copyFailed']|tojson }};
+                feedback.classList.add('is-visible');
+                setTimeout(()=>feedback.classList.remove('is-visible'),2000);
+            }
+        }
     });
-});
+})();
 {%- endif %}
-
 </script>
 {{ blogBase['script'] }}
 {% endblock %}

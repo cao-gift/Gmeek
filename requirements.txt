@@ -4,3 +4,5 @@ xpinyin==0.7.7
 feedgen==1.0.0
 Jinja2==3.1.6
 transliterate==1.10.2
+fonttools==4.69.1
+brotli==1.2.1
